@@ -20,4 +20,10 @@ Entries:
       Cves:
         - ID: CVE-2026-111943
           Severity: HIGH
+        - ID: CVE-2026-78669
+          Severity: HIGH
+        - ID: CVE-2026-94440
+          Severity: MEDIUM
+        - ID: CVE-2026-97031
+          Severity: HIGH
       FixedVersion: 0:1.4.0-10.el7_9

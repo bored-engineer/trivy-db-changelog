@@ -31,7 +31,7 @@ Entries:
         - ID: CVE-2026-42055
           Severity: HIGH
         - ID: CVE-2026-42533
-          Severity: HIGH
+          Severity: MEDIUM
         - ID: CVE-2026-56434
           Severity: MEDIUM
         - ID: CVE-2026-60005

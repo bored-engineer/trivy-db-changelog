@@ -58,6 +58,4 @@ Entries:
           Severity: HIGH
         - ID: CVE-2026-21863
           Severity: HIGH
-        - ID: CVE-2026-92925
-          Severity: HIGH
       FixedVersion: 0:8.0.7-1.el9_7

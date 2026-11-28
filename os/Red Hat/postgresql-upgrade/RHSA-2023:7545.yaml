@@ -33,7 +33,7 @@ Entries:
         - ID: CVE-2022-41862
           Severity: LOW
         - ID: CVE-2023-2454
-          Severity: HIGH
+          Severity: MEDIUM
         - ID: CVE-2023-2455
           Severity: MEDIUM
         - ID: CVE-2023-39417

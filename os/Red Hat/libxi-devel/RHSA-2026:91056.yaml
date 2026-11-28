@@ -55,6 +55,10 @@ Entries:
         - s390x
         - x86_64
       Cves:
+        - ID: CVE-2026-93541
+          Severity: MEDIUM
+        - ID: CVE-2026-93542
+          Severity: MEDIUM
         - ID: CVE-2026-93543
           Severity: MEDIUM
       FixedVersion: 0:1.7.10-8.el9_8.1

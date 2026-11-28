@@ -4,5 +4,5 @@ Entries:
         - cpe:/o:redhat:enterprise_linux:7::hypervisor
       Cves:
         - ID: CVE-2018-10897
-          Severity: MEDIUM
+          Severity: HIGH
       FixedVersion: 0:4.2-20180828.2.el7_5

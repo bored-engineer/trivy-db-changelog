@@ -33,6 +33,8 @@ Entries:
           Severity: HIGH
         - ID: CVE-2026-56858
           Severity: HIGH
+        - ID: CVE-2026-56859
+          Severity: HIGH
         - ID: CVE-2026-56860
           Severity: HIGH
         - ID: CVE-2026-56862

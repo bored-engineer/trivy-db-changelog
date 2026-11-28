@@ -20,7 +20,7 @@ Entries:
         - ID: CVE-2020-10740
           Severity: HIGH
         - ID: CVE-2020-13949
-          Severity: HIGH
+          Severity: MEDIUM
         - ID: CVE-2020-25638
           Severity: HIGH
         - ID: CVE-2020-25644

@@ -20,17 +20,17 @@ Entries:
         - ID: CVE-2021-3859
           Severity: HIGH
         - ID: CVE-2021-4104
-          Severity: MEDIUM
+          Severity: LOW
         - ID: CVE-2022-23221
-          Severity: HIGH
+          Severity: LOW
         - ID: CVE-2022-23305
-          Severity: HIGH
+          Severity: LOW
         - ID: CVE-2022-23307
-          Severity: HIGH
+          Severity: LOW
         - ID: CVE-2022-34169
           Severity: HIGH
         - ID: CVE-2022-41853
-          Severity: HIGH
+          Severity: LOW
         - ID: CVE-2022-46364
           Severity: HIGH
         - ID: CVE-2023-26464

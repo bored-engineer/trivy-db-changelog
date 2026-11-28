@@ -32,7 +32,7 @@ Entries:
         - ID: CVE-2019-16869
           Severity: HIGH
         - ID: CVE-2019-17531
-          Severity: HIGH
+          Severity: MEDIUM
         - ID: CVE-2019-20444
           Severity: HIGH
         - ID: CVE-2019-20445
@@ -52,11 +52,11 @@ Entries:
         - ID: CVE-2020-1757
           Severity: HIGH
         - ID: CVE-2021-4104
-          Severity: MEDIUM
+          Severity: LOW
         - ID: CVE-2022-23302
-          Severity: MEDIUM
+          Severity: LOW
         - ID: CVE-2022-23305
-          Severity: HIGH
+          Severity: LOW
         - ID: CVE-2022-23307
-          Severity: HIGH
+          Severity: LOW
       FixedVersion: 0:1.4.18-12.SP12_redhat_00001.1.ep7.el7

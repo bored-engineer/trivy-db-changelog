@@ -40,5 +40,5 @@ Entries:
         - ID: CVE-2020-12362
           Severity: HIGH
         - ID: CVE-2020-28374
-          Severity: HIGH
+          Severity: MEDIUM
       FixedVersion: 0:4.18.0-193.56.1.el8_2

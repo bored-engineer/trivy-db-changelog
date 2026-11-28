@@ -58,6 +58,8 @@ Entries:
           Severity: MEDIUM
         - ID: CVE-2026-111943
           Severity: HIGH
+        - ID: CVE-2026-78660
+          Severity: MEDIUM
         - ID: CVE-2026-78667
           Severity: HIGH
       FixedVersion: 2:1.22.2-9.el9_8

@@ -18,27 +18,27 @@ Entries:
         - cpe:/a:redhat:jboss_enterprise_application_platform_eus:7.3::el7
       Cves:
         - ID: CVE-2020-10672
-          Severity: HIGH
+          Severity: MEDIUM
         - ID: CVE-2020-10673
-          Severity: HIGH
+          Severity: MEDIUM
         - ID: CVE-2020-13936
-          Severity: HIGH
+          Severity: MEDIUM
         - ID: CVE-2020-8840
-          Severity: HIGH
+          Severity: MEDIUM
         - ID: CVE-2020-9546
-          Severity: HIGH
+          Severity: MEDIUM
         - ID: CVE-2020-9547
-          Severity: HIGH
+          Severity: MEDIUM
         - ID: CVE-2020-9548
-          Severity: HIGH
+          Severity: MEDIUM
         - ID: CVE-2021-3717
           Severity: MEDIUM
         - ID: CVE-2021-44228
-          Severity: CRITICAL
+          Severity: LOW
         - ID: CVE-2021-45046
-          Severity: MEDIUM
+          Severity: LOW
         - ID: CVE-2022-1471
-          Severity: HIGH
+          Severity: MEDIUM
         - ID: CVE-2022-41881
           Severity: MEDIUM
         - ID: CVE-2022-42003
@@ -48,7 +48,7 @@ Entries:
         - ID: CVE-2022-42889
           Severity: CRITICAL
         - ID: CVE-2022-45047
-          Severity: HIGH
+          Severity: MEDIUM
         - ID: CVE-2022-45693
           Severity: MEDIUM
         - ID: CVE-2022-46363

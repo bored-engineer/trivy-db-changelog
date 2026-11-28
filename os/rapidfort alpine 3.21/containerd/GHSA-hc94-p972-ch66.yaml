@@ -4,4 +4,3 @@ PatchedVersions:
 VulnerableVersions:
     - '>=2.0.0-r5, <2.1.5-r2'
     - '>=2.2.0-r8, <2.3.7-r0'
-    - '>=2.3.5-r5, <2.3.7-r0'

@@ -1,0 +1,4 @@
+PatchedVersions:
+    - 11.28.5-r0
+VulnerableVersions:
+    - '>=11.20.0-r0, <11.28.5-r0'

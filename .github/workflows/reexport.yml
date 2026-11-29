@@ -36,13 +36,16 @@ jobs:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      # Each shard is exported sequentially on one runner: setup (checkout,
-      # Go, build, login) took longer than a trivy-db export itself when it
-      # was paid once per digest.
+      # Each shard is exported sequentially on one runner. A digest takes
+      # ~10 minutes (mostly fast-import and the push of ~1M files), and
+      # GitHub kills hosted runners often enough ("The runner has received a
+      # shutdown signal", exit 143) that 16-digest shards - 3 hours each -
+      # rarely survived. Two per shard bounds what a kill loses to ~20
+      # minutes, and a re-run of the failed jobs skips shards that finished.
       - name: Split the batch into shards
         id: shards
         run: |
-          shards=$(jq -c '[. as $d | range(0; length; 16) | {id: ., digests: ($d[.:.+16] | join(" "))}]' reexport-digests.json)
+          shards=$(jq -c '[. as $d | range(0; length; 2) | {id: ., digests: ($d[.:.+2] | join(" "))}]' reexport-digests.json)
           echo "$(echo "$shards" | jq length) shard(s) for $(jq length reexport-digests.json) digest(s)"
           echo "shards=$shards" >> "$GITHUB_OUTPUT"
 

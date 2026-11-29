@@ -204,8 +204,14 @@ func normalizeKey(key string, isLeaf bool) string {
 // quietly resolve "." and ".." segments, moving a record outside its bucket's
 // directory, and a control character (a newline, say) would corrupt the
 // fast-import stream. Refused outright instead of guessed at.
+//
+// A leading or trailing "/" is fine: path.Join drops it, so the key stays
+// inside its bucket's directory (the Kubernetes CVE feed really has a
+// package named "/image builder", which exported fine before this check
+// existed). A key that is nothing but slashes is not: it would collapse into
+// its parent.
 func validSegment(key string) bool {
-	if key == "" || strings.HasPrefix(key, "/") || strings.ContainsFunc(key, unicode.IsControl) {
+	if strings.Trim(key, "/") == "" || strings.ContainsFunc(key, unicode.IsControl) {
 		return false
 	}
 	for _, seg := range strings.Split(key, "/") {

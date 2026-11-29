@@ -53,7 +53,10 @@ func TestValidSegment(t *testing.T) {
 		"a/../b":             false,
 		"a/./b":              false,
 		"":                   false,
-		"/abs":               false,
+		"/image builder":     true,
+		"trailing/":          true,
+		"/":                  false,
+		"//":                 false,
 		"a\nb":               false,
 	} {
 		if got := validSegment(key); got != want {

@@ -36,7 +36,9 @@ jobs:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      # Each shard is exported sequentially on one runner. A digest takes
+      # One digest per runner now: runners are shut down mid-job often
+      # enough (see below) that anything longer mostly loses its work. A
+      # digest takes
       # ~10 minutes (mostly fast-import and the push of ~1M files), and
       # GitHub kills hosted runners often enough ("The runner has received a
       # shutdown signal", exit 143) that 16-digest shards - 3 hours each -
@@ -45,7 +47,7 @@ jobs:
       - name: Split the batch into shards
         id: shards
         run: |
-          shards=$(jq -c '[. as $d | range(0; length; 2) | {id: ., digests: ($d[.:.+2] | join(" "))}]' reexport-digests.json)
+          shards=$(jq -c '[. as $d | range(0; length; 1) | {id: ., digests: ($d[.:.+1] | join(" "))}]' reexport-digests.json)
           echo "$(echo "$shards" | jq length) shard(s) for $(jq length reexport-digests.json) digest(s)"
           echo "shards=$shards" >> "$GITHUB_OUTPUT"
 
@@ -95,6 +97,23 @@ jobs:
           # credentials: push with an explicit token URL, and fail fast
           # instead of hanging if auth is ever missing.
           export GIT_TERMINAL_PROMPT=0
+
+          # Logs the runner's load every 20s as part of this step's output,
+          # so a job that dies ("The runner has received a shutdown signal",
+          # exit 143, or "lost communication") leaves a record of CPU, memory,
+          # IO and disk pressure just before it did.
+          (
+            while sleep 20; do
+              echo "load[$(date -u +%T)] $(cut -d' ' -f1-3 /proc/loadavg)" \
+                "| mem(M) $(free -m | awk 'NR==2{print "used="$3" avail="$7}')" \
+                "| disk $(df -h / | awk 'NR==2{print $5}')" \
+                "| psi cpu=$(awk '/some/{print $2}' /proc/pressure/cpu 2>/dev/null)" \
+                "mem=$(awk '/some/{print $2}' /proc/pressure/memory 2>/dev/null)" \
+                "io=$(awk '/some/{print $2}' /proc/pressure/io 2>/dev/null)"
+            done
+          ) &
+          sampler=$!
+          trap 'kill "$sampler" 2>/dev/null || true' EXIT
           remote="https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}"
           : > failed.txt
 
@@ -111,7 +130,11 @@ jobs:
               # Each stage is bounded on its own (a digest takes ~10 minutes
               # in total), so a hang in one is retried here instead of
               # costing the whole job.
-              if timeout 20m "$RUNNER_TEMP/export" "ghcr.io/aquasecurity/trivy-db@$digest" \
+              # Lower priority, bounded threads and heap, scratch space in RAM
+              # (the extracted trivy.db is ~330MB): leaves the runner agent
+              # CPU, memory and disk to keep talking to GitHub.
+              if timeout 20m env TMPDIR=/dev/shm GOMAXPROCS=3 GOMEMLIMIT=8GiB \
+                    nice -n 10 "$RUNNER_TEMP/export" "ghcr.io/aquasecurity/trivy-db@$digest" \
                   | git --git-dir="$gd" fast-import --quiet \
                   && git --git-dir="$gd" rev-parse --verify --quiet "$ref" >/dev/null \
                   && echo "$(date -u +%T) pushing $digest" \

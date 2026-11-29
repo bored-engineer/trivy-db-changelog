@@ -90,9 +90,15 @@ check_batch() {
   local n="$1" name; name=$(batch_name "$n")
   local commit run status conclusion id attempts
   commit=$(state_get "$name" commit)
-  run=$(gh run list -R "$REPO" --workflow reexport.yml --branch "reexport/$name" -L 20 \
+  # A failed lookup (network down, API hiccup, the machine waking from sleep)
+  # says nothing about the run, so it counts as still busy: treating it as
+  # "no run" re-pushed batch 044 three times, leaving duplicate runs.
+  if ! run=$(gh run list -R "$REPO" --workflow reexport.yml --branch "reexport/$name" -L 50 \
           --json databaseId,headSha,status,conclusion \
-          --jq "[.[] | select(.headSha == \"$commit\")][0] // empty | \"\(.databaseId) \(.status) \(.conclusion)\"")
+          --jq "[.[] | select(.headSha == \"$commit\")][0] // empty | \"\(.databaseId) \(.status) \(.conclusion)\""); then
+    echo busy
+    return 0
+  fi
   if [ -z "$run" ]; then
     # The push should have created a run within seconds.
     if [ $(( $(date +%s) - $(state_get "$name" started) )) -gt 600 ]; then

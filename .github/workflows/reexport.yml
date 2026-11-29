@@ -52,7 +52,11 @@ jobs:
   export:
     needs: plan
     runs-on: ubuntu-latest
-    timeout-minutes: 180
+    # A healthy 2-digest shard takes 13-29 minutes. Jobs that stalled
+    # instead ran 46+ minutes and then died with "The hosted runner lost
+    # communication with the server" - no log, no error. Bounded here so a
+    # stall fails cleanly, with its log, and is re-run.
+    timeout-minutes: 50
     strategy:
       fail-fast: false
       matrix:
@@ -79,6 +83,7 @@ jobs:
           password: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Export
+        timeout-minutes: 45
         env:
           DIGESTS: ${{ matrix.digests }}
           GITHUB_TOKEN: ${{ github.token }}
@@ -98,14 +103,19 @@ jobs:
             gd="$RUNNER_TEMP/export.git"
             ok=
             for attempt in 1 2 3; do
+              echo "$(date -u +%T) exporting $digest (attempt $attempt)"
               rm -rf "$gd" && git init -q --bare "$gd"
               git --git-dir="$gd" config gc.auto 0
               # cmd/export ends its stream with fast-import's "done" only on
               # success, so a failed export never leaves a (truncated) ref.
-              if timeout 30m "$RUNNER_TEMP/export" "ghcr.io/aquasecurity/trivy-db@$digest" \
+              # Each stage is bounded on its own (a digest takes ~10 minutes
+              # in total), so a hang in one is retried here instead of
+              # costing the whole job.
+              if timeout 20m "$RUNNER_TEMP/export" "ghcr.io/aquasecurity/trivy-db@$digest" \
                   | git --git-dir="$gd" fast-import --quiet \
                   && git --git-dir="$gd" rev-parse --verify --quiet "$ref" >/dev/null \
-                  && git --git-dir="$gd" push --force "$remote" "$ref:$ref"; then
+                  && echo "$(date -u +%T) pushing $digest" \
+                  && timeout 15m git --git-dir="$gd" push --force "$remote" "$ref:$ref"; then
                 ok=1
                 break
               fi

@@ -36,7 +36,9 @@ jobs:
       packages: read
     uses: bored-engineer/trivy-db-changelog/.github/workflows/cron.yml@generator
     with:
-      max_digests: ${{ inputs.max_digests || 256 }}
+      # fromJSON: a manual dispatch delivers number inputs as strings, which a
+      # reusable workflow's number input rejects ("Unexpected value '256'").
+      max_digests: ${{ fromJSON(inputs.max_digests || 256) }}
       start_date: ${{ inputs.start_date || '2022-01-04T18:07:01Z' }}
       cutoff_date: ${{ inputs.cutoff_date || '' }}
     secrets: inherit

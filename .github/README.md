@@ -5,6 +5,10 @@ A readable, diffable history of
 vulnerability database behind the [Trivy](https://github.com/aquasecurity/trivy)
 scanner.
 
+See also [`grype-db-changelog`](https://github.com/bored-engineer/grype-db-changelog),
+the same treatment for [Grype](https://github.com/anchore/grype)'s vulnerability
+database.
+
 ## Why
 
 Trivy pulls its database as a single OCI image,

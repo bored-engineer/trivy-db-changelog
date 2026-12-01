@@ -15,8 +15,6 @@ Entries:
           Severity: HIGH
         - ID: CVE-2026-92092
           Severity: HIGH
-        - ID: CVE-2026-98432
-          Severity: CRITICAL
       FixedVersion: 0:4.15.0-202610221646.p2.gb1ed7ae.assembly.stream.el8
     - Affected:
         - cpe:/a:redhat:openshift:4.15
@@ -34,6 +32,4 @@ Entries:
           Severity: HIGH
         - ID: CVE-2026-92092
           Severity: HIGH
-        - ID: CVE-2026-98432
-          Severity: CRITICAL
       FixedVersion: 0:4.15.0-202610221646.p2.gb1ed7ae.assembly.stream.el9

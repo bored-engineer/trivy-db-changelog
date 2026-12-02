@@ -31,7 +31,7 @@ Entries:
         - ID: CVE-2026-112895
           Severity: HIGH
         - ID: CVE-2026-112900
-          Severity: CRITICAL
+          Severity: HIGH
         - ID: CVE-2026-96640
           Severity: HIGH
       FixedVersion: 0:5.1.1-15.el8_4.3

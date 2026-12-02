@@ -1,0 +1,4 @@
+PatchedVersions:
+    - 0.0.0-20261122171300-b54e69e74e63
+VulnerableVersions:
+    - <0.0.0-20261122171300-b54e69e74e63

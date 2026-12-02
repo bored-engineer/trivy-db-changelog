@@ -1,0 +1,4 @@
+PatchedVersions:
+    - 0:1.16.2-12+rf.2
+VulnerableVersions:
+    - <0:1.16.2-12+rf.2

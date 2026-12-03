@@ -141,15 +141,15 @@ Entries:
         - ID: CVE-2025-50081
           Severity: LOW
         - ID: CVE-2025-50082
-          Severity: MEDIUM
+          Severity: LOW
         - ID: CVE-2025-50083
-          Severity: MEDIUM
+          Severity: LOW
         - ID: CVE-2025-50084
           Severity: MEDIUM
         - ID: CVE-2025-50085
-          Severity: MEDIUM
+          Severity: LOW
         - ID: CVE-2025-50086
-          Severity: MEDIUM
+          Severity: LOW
         - ID: CVE-2025-50087
           Severity: MEDIUM
         - ID: CVE-2025-50088

@@ -24,7 +24,7 @@ Entries:
         - ID: CVE-2025-30761
           Severity: MEDIUM
         - ID: CVE-2025-50106
-          Severity: HIGH
+          Severity: LOW
       FixedVersion: 1:1.8.0.462.b08-2.el8
     - Affected:
         - cpe:/a:redhat:enterprise_linux:9
@@ -131,5 +131,5 @@ Entries:
         - ID: CVE-2025-30761
           Severity: MEDIUM
         - ID: CVE-2025-50106
-          Severity: HIGH
+          Severity: LOW
       FixedVersion: 1:1.8.0.462.b08-3.el9

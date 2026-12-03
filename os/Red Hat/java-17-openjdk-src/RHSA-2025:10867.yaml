@@ -25,7 +25,7 @@ Entries:
         - ID: CVE-2025-50059
           Severity: HIGH
         - ID: CVE-2025-50106
-          Severity: HIGH
+          Severity: LOW
       FixedVersion: 1:17.0.16.0.8-2.el8
     - Affected:
         - cpe:/a:redhat:rhel_aus:8.4
@@ -43,7 +43,7 @@ Entries:
         - ID: CVE-2025-50059
           Severity: HIGH
         - ID: CVE-2025-50106
-          Severity: HIGH
+          Severity: LOW
       FixedVersion: 1:17.0.16.0.8-1.el8_4
     - Affected:
         - cpe:/a:redhat:rhel_aus:8.6
@@ -67,7 +67,7 @@ Entries:
         - ID: CVE-2025-50059
           Severity: HIGH
         - ID: CVE-2025-50106
-          Severity: HIGH
+          Severity: LOW
       FixedVersion: 1:17.0.16.0.8-1.el8_6
     - Affected:
         - cpe:/a:redhat:rhel_e4s:8.6
@@ -91,7 +91,7 @@ Entries:
         - ID: CVE-2025-50059
           Severity: HIGH
         - ID: CVE-2025-50106
-          Severity: HIGH
+          Severity: LOW
       FixedVersion: 1:17.0.16.0.8-1.el8_6
     - Affected:
         - cpe:/a:redhat:rhel_e4s:8.8
@@ -112,7 +112,7 @@ Entries:
         - ID: CVE-2025-50059
           Severity: HIGH
         - ID: CVE-2025-50106
-          Severity: HIGH
+          Severity: LOW
       FixedVersion: 1:17.0.16.0.8-2.el8
     - Affected:
         - cpe:/a:redhat:rhel_tus:8.8
@@ -132,7 +132,7 @@ Entries:
         - ID: CVE-2025-50059
           Severity: HIGH
         - ID: CVE-2025-50106
-          Severity: HIGH
+          Severity: LOW
       FixedVersion: 1:17.0.16.0.8-2.el8
     - Affected:
         - cpe:/a:redhat:enterprise_linux:9
@@ -250,7 +250,7 @@ Entries:
         - ID: CVE-2025-50059
           Severity: HIGH
         - ID: CVE-2025-50106
-          Severity: HIGH
+          Severity: LOW
       FixedVersion: 1:17.0.16.0.8-2.el9
     - Affected:
         - cpe:/a:redhat:rhel_e4s:9.0
@@ -276,5 +276,5 @@ Entries:
         - ID: CVE-2025-50059
           Severity: HIGH
         - ID: CVE-2025-50106
-          Severity: HIGH
+          Severity: LOW
       FixedVersion: 1:17.0.16.0.8-1.el9_0

@@ -25,6 +25,8 @@ Entries:
       Arches:
         - s390x
       Cves:
+        - ID: CVE-2025-21648
+          Severity: MEDIUM
         - ID: CVE-2025-37823
           Severity: MEDIUM
         - ID: CVE-2025-38200

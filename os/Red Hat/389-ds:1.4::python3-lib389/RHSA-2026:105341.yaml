@@ -1,0 +1,30 @@
+Entries:
+    - Affected:
+        - cpe:/a:redhat:enterprise_linux:8
+        - cpe:/a:redhat:enterprise_linux:8::appstream
+        - cpe:/a:redhat:enterprise_linux:8::crb
+        - cpe:/a:redhat:enterprise_linux:8::highavailability
+        - cpe:/a:redhat:enterprise_linux:8::nfv
+        - cpe:/a:redhat:enterprise_linux:8::realtime
+        - cpe:/a:redhat:enterprise_linux:8::resilientstorage
+        - cpe:/a:redhat:enterprise_linux:8::sap
+        - cpe:/a:redhat:enterprise_linux:8::sap_hana
+        - cpe:/a:redhat:enterprise_linux:8::supplementary
+        - cpe:/o:redhat:enterprise_linux:8
+        - cpe:/o:redhat:enterprise_linux:8::baseos
+      Cves:
+        - ID: CVE-2026-115422
+          Severity: CRITICAL
+        - ID: CVE-2026-118469
+          Severity: HIGH
+        - ID: CVE-2026-118472
+          Severity: HIGH
+        - ID: CVE-2026-119584
+          Severity: HIGH
+        - ID: CVE-2026-78701
+          Severity: MEDIUM
+        - ID: CVE-2026-86344
+          Severity: HIGH
+        - ID: CVE-2026-86345
+          Severity: MEDIUM
+      FixedVersion: 0:1.4.3.39-30.module+el8.10.0+25337+b5e4500a

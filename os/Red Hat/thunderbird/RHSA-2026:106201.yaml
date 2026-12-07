@@ -1,0 +1,83 @@
+Entries:
+    - Affected:
+        - cpe:/a:redhat:enterprise_linux:8
+        - cpe:/a:redhat:enterprise_linux:8::appstream
+        - cpe:/a:redhat:enterprise_linux:8::crb
+        - cpe:/a:redhat:enterprise_linux:8::highavailability
+        - cpe:/a:redhat:enterprise_linux:8::nfv
+        - cpe:/a:redhat:enterprise_linux:8::realtime
+        - cpe:/a:redhat:enterprise_linux:8::resilientstorage
+        - cpe:/a:redhat:enterprise_linux:8::sap
+        - cpe:/a:redhat:enterprise_linux:8::sap_hana
+        - cpe:/a:redhat:enterprise_linux:8::supplementary
+        - cpe:/o:redhat:enterprise_linux:8
+        - cpe:/o:redhat:enterprise_linux:8::baseos
+      Arches:
+        - aarch64
+        - ppc64le
+        - s390x
+        - x86_64
+      Cves:
+        - ID: CVE-2026-115506
+          Severity: HIGH
+        - ID: CVE-2026-117610
+          Severity: MEDIUM
+        - ID: CVE-2026-118370
+          Severity: MEDIUM
+        - ID: CVE-2026-135508
+          Severity: HIGH
+        - ID: CVE-2026-135514
+          Severity: HIGH
+        - ID: CVE-2026-135517
+          Severity: HIGH
+        - ID: CVE-2026-135519
+          Severity: HIGH
+        - ID: CVE-2026-135525
+          Severity: HIGH
+        - ID: CVE-2026-135527
+          Severity: HIGH
+        - ID: CVE-2026-135531
+          Severity: HIGH
+        - ID: CVE-2026-135534
+          Severity: HIGH
+        - ID: CVE-2026-135539
+          Severity: HIGH
+        - ID: CVE-2026-135547
+          Severity: HIGH
+        - ID: CVE-2026-135548
+          Severity: HIGH
+        - ID: CVE-2026-135549
+          Severity: HIGH
+        - ID: CVE-2026-135554
+          Severity: HIGH
+        - ID: CVE-2026-135557
+          Severity: HIGH
+        - ID: CVE-2026-135560
+          Severity: MEDIUM
+        - ID: CVE-2026-135568
+          Severity: MEDIUM
+        - ID: CVE-2026-135571
+          Severity: MEDIUM
+        - ID: CVE-2026-135581
+          Severity: MEDIUM
+        - ID: CVE-2026-135585
+          Severity: MEDIUM
+        - ID: CVE-2026-135588
+          Severity: MEDIUM
+        - ID: CVE-2026-135590
+          Severity: LOW
+        - ID: CVE-2026-135597
+          Severity: LOW
+        - ID: CVE-2026-136226
+          Severity: HIGH
+        - ID: CVE-2026-136227
+          Severity: HIGH
+        - ID: CVE-2026-136228
+          Severity: MEDIUM
+        - ID: CVE-2026-136229
+          Severity: MEDIUM
+        - ID: CVE-2026-136230
+          Severity: MEDIUM
+        - ID: CVE-2026-136231
+          Severity: MEDIUM
+      FixedVersion: 0:153.8.0-1.el8_10

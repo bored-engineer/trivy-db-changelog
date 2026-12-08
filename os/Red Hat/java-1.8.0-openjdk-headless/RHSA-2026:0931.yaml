@@ -22,9 +22,9 @@ Entries:
         - x86_64
       Cves:
         - ID: CVE-2026-21925
-          Severity: MEDIUM
+          Severity: LOW
         - ID: CVE-2026-21933
-          Severity: MEDIUM
+          Severity: LOW
         - ID: CVE-2026-21945
-          Severity: HIGH
+          Severity: LOW
       FixedVersion: 1:1.8.0.482.b08-1.el7_9

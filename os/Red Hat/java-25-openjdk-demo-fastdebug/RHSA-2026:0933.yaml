@@ -58,9 +58,9 @@ Entries:
         - ID: CVE-2025-65018
           Severity: HIGH
         - ID: CVE-2026-21925
-          Severity: MEDIUM
+          Severity: LOW
         - ID: CVE-2026-21933
-          Severity: MEDIUM
+          Severity: LOW
         - ID: CVE-2026-21945
-          Severity: HIGH
+          Severity: LOW
       FixedVersion: 1:25.0.2.0.10-1.el9

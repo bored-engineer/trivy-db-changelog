@@ -149,33 +149,33 @@ Entries:
         - ID: CVE-2025-50086
           Severity: LOW
         - ID: CVE-2025-50087
-          Severity: MEDIUM
+          Severity: LOW
         - ID: CVE-2025-50088
-          Severity: MEDIUM
+          Severity: LOW
         - ID: CVE-2025-50091
-          Severity: MEDIUM
+          Severity: LOW
         - ID: CVE-2025-50092
           Severity: MEDIUM
         - ID: CVE-2025-50093
-          Severity: MEDIUM
+          Severity: LOW
         - ID: CVE-2025-50094
           Severity: MEDIUM
         - ID: CVE-2025-50096
           Severity: MEDIUM
         - ID: CVE-2025-50097
-          Severity: MEDIUM
+          Severity: LOW
         - ID: CVE-2025-50098
           Severity: LOW
         - ID: CVE-2025-50099
-          Severity: MEDIUM
+          Severity: LOW
         - ID: CVE-2025-50100
           Severity: LOW
         - ID: CVE-2025-50101
-          Severity: MEDIUM
+          Severity: LOW
         - ID: CVE-2025-50102
           Severity: MEDIUM
         - ID: CVE-2025-50104
           Severity: LOW
         - ID: CVE-2025-53023
-          Severity: MEDIUM
+          Severity: LOW
       FixedVersion: 0:8.0.43-1.el9_6

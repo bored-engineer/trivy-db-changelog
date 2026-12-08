@@ -45,5 +45,5 @@ Entries:
         - ID: CVE-2025-30722
           Severity: MEDIUM
         - ID: CVE-2026-21968
-          Severity: MEDIUM
+          Severity: LOW
       FixedVersion: 3:10.11.15-1.module+el9.4.0+23801+22792e5c

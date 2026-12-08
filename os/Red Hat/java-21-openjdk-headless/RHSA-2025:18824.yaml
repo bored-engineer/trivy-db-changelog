@@ -19,11 +19,11 @@ Entries:
         - x86_64
       Cves:
         - ID: CVE-2025-53057
-          Severity: MEDIUM
+          Severity: LOW
         - ID: CVE-2025-53066
-          Severity: MEDIUM
+          Severity: LOW
         - ID: CVE-2025-61748
-          Severity: MEDIUM
+          Severity: LOW
       FixedVersion: 1:21.0.9.0.10-1.el8
     - Affected:
         - cpe:/a:redhat:enterprise_linux:9
@@ -125,9 +125,9 @@ Entries:
         - x86_64
       Cves:
         - ID: CVE-2025-53057
-          Severity: MEDIUM
+          Severity: LOW
         - ID: CVE-2025-53066
-          Severity: MEDIUM
+          Severity: LOW
         - ID: CVE-2025-61748
-          Severity: MEDIUM
+          Severity: LOW
       FixedVersion: 1:21.0.9.0.10-1.el9

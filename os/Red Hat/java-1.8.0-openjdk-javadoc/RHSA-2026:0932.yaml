@@ -60,11 +60,11 @@ Entries:
         - ID: CVE-2025-65018
           Severity: HIGH
         - ID: CVE-2026-21925
-          Severity: MEDIUM
+          Severity: LOW
         - ID: CVE-2026-21933
-          Severity: MEDIUM
+          Severity: LOW
         - ID: CVE-2026-21945
-          Severity: HIGH
+          Severity: LOW
       FixedVersion: 1:1.8.0.482.b08-1.el8
     - Affected:
         - cpe:/a:redhat:enterprise_linux:9
@@ -185,9 +185,9 @@ Entries:
         - ID: CVE-2025-65018
           Severity: HIGH
         - ID: CVE-2026-21925
-          Severity: MEDIUM
+          Severity: LOW
         - ID: CVE-2026-21933
-          Severity: MEDIUM
+          Severity: LOW
         - ID: CVE-2026-21945
-          Severity: HIGH
+          Severity: LOW
       FixedVersion: 1:1.8.0.482.b08-1.el9

@@ -1,0 +1,54 @@
+Entries:
+    - Affected:
+        - cpe:/a:redhat:rhel_e4s:8.8
+        - cpe:/a:redhat:rhel_e4s:8.8::appstream
+        - cpe:/a:redhat:rhel_e4s:8.8::highavailability
+        - cpe:/a:redhat:rhel_e4s:8.8::sap
+        - cpe:/a:redhat:rhel_e4s:8.8::sap_hana
+        - cpe:/o:redhat:rhel_e4s:8.8
+        - cpe:/o:redhat:rhel_e4s:8.8::baseos
+      Arches:
+        - ppc64le
+        - x86_64
+      Cves:
+        - ID: CVE-2026-115422
+          Severity: CRITICAL
+        - ID: CVE-2026-118469
+          Severity: HIGH
+        - ID: CVE-2026-118472
+          Severity: HIGH
+        - ID: CVE-2026-119584
+          Severity: HIGH
+        - ID: CVE-2026-78701
+          Severity: MEDIUM
+        - ID: CVE-2026-86344
+          Severity: HIGH
+        - ID: CVE-2026-86345
+          Severity: MEDIUM
+      FixedVersion: 0:1.4.3.35-22.module+el8.8.0+25339+5642e6f8
+    - Affected:
+        - cpe:/a:redhat:rhel_tus:8.8
+        - cpe:/a:redhat:rhel_tus:8.8::appstream
+        - cpe:/a:redhat:rhel_tus:8.8::highavailability
+        - cpe:/a:redhat:rhel_tus:8.8::nfv
+        - cpe:/a:redhat:rhel_tus:8.8::realtime
+        - cpe:/o:redhat:rhel_tus:8.8
+        - cpe:/o:redhat:rhel_tus:8.8::baseos
+      Arches:
+        - x86_64
+      Cves:
+        - ID: CVE-2026-115422
+          Severity: CRITICAL
+        - ID: CVE-2026-118469
+          Severity: HIGH
+        - ID: CVE-2026-118472
+          Severity: HIGH
+        - ID: CVE-2026-119584
+          Severity: HIGH
+        - ID: CVE-2026-78701
+          Severity: MEDIUM
+        - ID: CVE-2026-86344
+          Severity: HIGH
+        - ID: CVE-2026-86345
+          Severity: MEDIUM
+      FixedVersion: 0:1.4.3.35-22.module+el8.8.0+25339+5642e6f8

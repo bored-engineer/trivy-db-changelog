@@ -1,0 +1,361 @@
+Entries:
+    - Affected:
+        - cpe:/a:redhat:rhel_e4s:9.2
+        - cpe:/a:redhat:rhel_e4s:9.2::appstream
+        - cpe:/a:redhat:rhel_e4s:9.2::highavailability
+        - cpe:/a:redhat:rhel_e4s:9.2::nfv
+        - cpe:/a:redhat:rhel_e4s:9.2::realtime
+        - cpe:/a:redhat:rhel_e4s:9.2::resilientstorage
+        - cpe:/a:redhat:rhel_e4s:9.2::sap
+        - cpe:/a:redhat:rhel_e4s:9.2::sap_hana
+        - cpe:/o:redhat:rhel_e4s:9.2
+        - cpe:/o:redhat:rhel_e4s:9.2::baseos
+      Arches:
+        - aarch64
+        - ppc64le
+        - s390x
+        - x86_64
+      Cves:
+        - ID: CVE-2026-115506
+          Severity: HIGH
+        - ID: CVE-2026-117610
+          Severity: MEDIUM
+        - ID: CVE-2026-118007
+          Severity: HIGH
+        - ID: CVE-2026-118019
+          Severity: MEDIUM
+        - ID: CVE-2026-118021
+          Severity: MEDIUM
+        - ID: CVE-2026-118024
+          Severity: MEDIUM
+        - ID: CVE-2026-118370
+          Severity: MEDIUM
+        - ID: CVE-2026-124853
+          Severity: HIGH
+        - ID: CVE-2026-124854
+          Severity: HIGH
+        - ID: CVE-2026-124855
+          Severity: HIGH
+        - ID: CVE-2026-124856
+          Severity: HIGH
+        - ID: CVE-2026-124857
+          Severity: HIGH
+        - ID: CVE-2026-124858
+          Severity: HIGH
+        - ID: CVE-2026-124859
+          Severity: HIGH
+        - ID: CVE-2026-124860
+          Severity: HIGH
+        - ID: CVE-2026-124861
+          Severity: HIGH
+        - ID: CVE-2026-124862
+          Severity: HIGH
+        - ID: CVE-2026-124863
+          Severity: HIGH
+        - ID: CVE-2026-124864
+          Severity: HIGH
+        - ID: CVE-2026-124865
+          Severity: HIGH
+        - ID: CVE-2026-124866
+          Severity: HIGH
+        - ID: CVE-2026-124868
+          Severity: HIGH
+        - ID: CVE-2026-124869
+          Severity: HIGH
+        - ID: CVE-2026-124870
+          Severity: HIGH
+        - ID: CVE-2026-124872
+          Severity: HIGH
+        - ID: CVE-2026-124873
+          Severity: HIGH
+        - ID: CVE-2026-124874
+          Severity: HIGH
+        - ID: CVE-2026-124875
+          Severity: HIGH
+        - ID: CVE-2026-124876
+          Severity: HIGH
+        - ID: CVE-2026-124877
+          Severity: HIGH
+        - ID: CVE-2026-124879
+          Severity: HIGH
+        - ID: CVE-2026-124880
+          Severity: HIGH
+        - ID: CVE-2026-124881
+          Severity: HIGH
+        - ID: CVE-2026-124882
+          Severity: HIGH
+        - ID: CVE-2026-124883
+          Severity: HIGH
+        - ID: CVE-2026-124884
+          Severity: HIGH
+        - ID: CVE-2026-124885
+          Severity: HIGH
+        - ID: CVE-2026-124886
+          Severity: HIGH
+        - ID: CVE-2026-124887
+          Severity: HIGH
+        - ID: CVE-2026-124888
+          Severity: HIGH
+        - ID: CVE-2026-124889
+          Severity: HIGH
+        - ID: CVE-2026-124890
+          Severity: HIGH
+        - ID: CVE-2026-124891
+          Severity: HIGH
+        - ID: CVE-2026-124892
+          Severity: HIGH
+        - ID: CVE-2026-124893
+          Severity: HIGH
+        - ID: CVE-2026-124894
+          Severity: HIGH
+        - ID: CVE-2026-124895
+          Severity: HIGH
+        - ID: CVE-2026-124896
+          Severity: HIGH
+        - ID: CVE-2026-124897
+          Severity: HIGH
+        - ID: CVE-2026-124898
+          Severity: HIGH
+        - ID: CVE-2026-124899
+          Severity: HIGH
+        - ID: CVE-2026-124901
+          Severity: HIGH
+        - ID: CVE-2026-124902
+          Severity: HIGH
+        - ID: CVE-2026-124903
+          Severity: HIGH
+        - ID: CVE-2026-124905
+          Severity: HIGH
+        - ID: CVE-2026-124906
+          Severity: HIGH
+        - ID: CVE-2026-124907
+          Severity: HIGH
+        - ID: CVE-2026-124909
+          Severity: MEDIUM
+        - ID: CVE-2026-124910
+          Severity: MEDIUM
+        - ID: CVE-2026-124912
+          Severity: MEDIUM
+        - ID: CVE-2026-124913
+          Severity: MEDIUM
+        - ID: CVE-2026-124914
+          Severity: MEDIUM
+        - ID: CVE-2026-124915
+          Severity: MEDIUM
+        - ID: CVE-2026-124917
+          Severity: MEDIUM
+        - ID: CVE-2026-124918
+          Severity: MEDIUM
+        - ID: CVE-2026-124919
+          Severity: MEDIUM
+        - ID: CVE-2026-124922
+          Severity: MEDIUM
+        - ID: CVE-2026-124924
+          Severity: MEDIUM
+        - ID: CVE-2026-124926
+          Severity: MEDIUM
+        - ID: CVE-2026-124927
+          Severity: MEDIUM
+        - ID: CVE-2026-124929
+          Severity: MEDIUM
+        - ID: CVE-2026-124930
+          Severity: MEDIUM
+        - ID: CVE-2026-124931
+          Severity: MEDIUM
+        - ID: CVE-2026-124932
+          Severity: MEDIUM
+        - ID: CVE-2026-124933
+          Severity: MEDIUM
+        - ID: CVE-2026-124934
+          Severity: LOW
+        - ID: CVE-2026-124935
+          Severity: LOW
+        - ID: CVE-2026-124938
+          Severity: LOW
+        - ID: CVE-2026-124939
+          Severity: LOW
+        - ID: CVE-2026-124940
+          Severity: LOW
+        - ID: CVE-2026-124941
+          Severity: LOW
+        - ID: CVE-2026-124942
+          Severity: LOW
+        - ID: CVE-2026-124948
+          Severity: LOW
+        - ID: CVE-2026-124951
+          Severity: LOW
+        - ID: CVE-2026-126132
+          Severity: HIGH
+        - ID: CVE-2026-126133
+          Severity: MEDIUM
+        - ID: CVE-2026-126134
+          Severity: MEDIUM
+        - ID: CVE-2026-126135
+          Severity: MEDIUM
+        - ID: CVE-2026-126136
+          Severity: MEDIUM
+        - ID: CVE-2026-135503
+          Severity: HIGH
+        - ID: CVE-2026-135504
+          Severity: HIGH
+        - ID: CVE-2026-135505
+          Severity: HIGH
+        - ID: CVE-2026-135506
+          Severity: HIGH
+        - ID: CVE-2026-135508
+          Severity: HIGH
+        - ID: CVE-2026-135512
+          Severity: HIGH
+        - ID: CVE-2026-135514
+          Severity: HIGH
+        - ID: CVE-2026-135515
+          Severity: HIGH
+        - ID: CVE-2026-135516
+          Severity: HIGH
+        - ID: CVE-2026-135517
+          Severity: HIGH
+        - ID: CVE-2026-135518
+          Severity: HIGH
+        - ID: CVE-2026-135519
+          Severity: HIGH
+        - ID: CVE-2026-135520
+          Severity: HIGH
+        - ID: CVE-2026-135521
+          Severity: HIGH
+        - ID: CVE-2026-135525
+          Severity: HIGH
+        - ID: CVE-2026-135526
+          Severity: HIGH
+        - ID: CVE-2026-135527
+          Severity: HIGH
+        - ID: CVE-2026-135528
+          Severity: HIGH
+        - ID: CVE-2026-135529
+          Severity: HIGH
+        - ID: CVE-2026-135530
+          Severity: HIGH
+        - ID: CVE-2026-135531
+          Severity: HIGH
+        - ID: CVE-2026-135533
+          Severity: HIGH
+        - ID: CVE-2026-135534
+          Severity: HIGH
+        - ID: CVE-2026-135535
+          Severity: HIGH
+        - ID: CVE-2026-135536
+          Severity: HIGH
+        - ID: CVE-2026-135537
+          Severity: HIGH
+        - ID: CVE-2026-135538
+          Severity: HIGH
+        - ID: CVE-2026-135539
+          Severity: HIGH
+        - ID: CVE-2026-135540
+          Severity: HIGH
+        - ID: CVE-2026-135541
+          Severity: HIGH
+        - ID: CVE-2026-135542
+          Severity: HIGH
+        - ID: CVE-2026-135543
+          Severity: HIGH
+        - ID: CVE-2026-135544
+          Severity: HIGH
+        - ID: CVE-2026-135546
+          Severity: HIGH
+        - ID: CVE-2026-135547
+          Severity: HIGH
+        - ID: CVE-2026-135548
+          Severity: HIGH
+        - ID: CVE-2026-135549
+          Severity: HIGH
+        - ID: CVE-2026-135550
+          Severity: HIGH
+        - ID: CVE-2026-135551
+          Severity: HIGH
+        - ID: CVE-2026-135552
+          Severity: HIGH
+        - ID: CVE-2026-135553
+          Severity: HIGH
+        - ID: CVE-2026-135554
+          Severity: HIGH
+        - ID: CVE-2026-135555
+          Severity: HIGH
+        - ID: CVE-2026-135556
+          Severity: HIGH
+        - ID: CVE-2026-135557
+          Severity: HIGH
+        - ID: CVE-2026-135558
+          Severity: HIGH
+        - ID: CVE-2026-135560
+          Severity: MEDIUM
+        - ID: CVE-2026-135562
+          Severity: MEDIUM
+        - ID: CVE-2026-135563
+          Severity: MEDIUM
+        - ID: CVE-2026-135567
+          Severity: MEDIUM
+        - ID: CVE-2026-135568
+          Severity: MEDIUM
+        - ID: CVE-2026-135571
+          Severity: MEDIUM
+        - ID: CVE-2026-135572
+          Severity: MEDIUM
+        - ID: CVE-2026-135573
+          Severity: MEDIUM
+        - ID: CVE-2026-135579
+          Severity: MEDIUM
+        - ID: CVE-2026-135581
+          Severity: MEDIUM
+        - ID: CVE-2026-135584
+          Severity: MEDIUM
+        - ID: CVE-2026-135585
+          Severity: MEDIUM
+        - ID: CVE-2026-135587
+          Severity: MEDIUM
+        - ID: CVE-2026-135588
+          Severity: MEDIUM
+        - ID: CVE-2026-135590
+          Severity: LOW
+        - ID: CVE-2026-135592
+          Severity: LOW
+        - ID: CVE-2026-135595
+          Severity: LOW
+        - ID: CVE-2026-135596
+          Severity: LOW
+        - ID: CVE-2026-135597
+          Severity: LOW
+        - ID: CVE-2026-135601
+          Severity: LOW
+        - ID: CVE-2026-135603
+          Severity: LOW
+        - ID: CVE-2026-135604
+          Severity: LOW
+        - ID: CVE-2026-135605
+          Severity: LOW
+        - ID: CVE-2026-135606
+          Severity: LOW
+        - ID: CVE-2026-135608
+          Severity: LOW
+        - ID: CVE-2026-135609
+          Severity: LOW
+        - ID: CVE-2026-135610
+          Severity: HIGH
+        - ID: CVE-2026-135611
+          Severity: MEDIUM
+        - ID: CVE-2026-135612
+          Severity: MEDIUM
+        - ID: CVE-2026-135613
+          Severity: MEDIUM
+        - ID: CVE-2026-136226
+          Severity: HIGH
+        - ID: CVE-2026-136227
+          Severity: HIGH
+        - ID: CVE-2026-136228
+          Severity: MEDIUM
+        - ID: CVE-2026-136229
+          Severity: MEDIUM
+        - ID: CVE-2026-136230
+          Severity: MEDIUM
+        - ID: CVE-2026-136231
+          Severity: MEDIUM
+      FixedVersion: 0:153.8.0-1.el9_2

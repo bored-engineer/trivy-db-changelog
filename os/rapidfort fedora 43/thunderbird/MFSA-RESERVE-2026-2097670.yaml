@@ -1,0 +1,4 @@
+PatchedVersions:
+    - 161.0-3.fc43
+VulnerableVersions:
+    - '>=140.3.0-1.fc43, <161.0-3.fc43'

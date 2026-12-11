@@ -1,0 +1,4 @@
+PatchedVersions:
+    - 0.1.0b5
+VulnerableVersions:
+    - '>=0.1.0b1, <0.1.0b5'

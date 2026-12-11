@@ -18,6 +18,6 @@ Entries:
         - s390x
         - x86_64
       Cves:
-        - ID: CVE-2026-114406
+        - ID: CVE-2026-144304
           Severity: CRITICAL
       FixedVersion: 0:4.2.1-129.el8_10.30

@@ -20,4 +20,8 @@ Entries:
       Cves:
         - ID: CVE-2026-132150
           Severity: HIGH
+        - ID: CVE-2026-137941
+          Severity: HIGH
+        - ID: CVE-2026-138781
+          Severity: HIGH
       FixedVersion: 0:2.24.0-25.module+el8.9.0+21228+8e80d31d

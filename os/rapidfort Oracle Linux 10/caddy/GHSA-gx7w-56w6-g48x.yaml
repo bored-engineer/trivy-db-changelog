@@ -1,2 +1,4 @@
+PatchedVersions:
+    - 2.11.9-1.el10_4
 VulnerableVersions:
-    - '>=2.10.2-1.el10_2'
+    - '>=2.10.2-1.el10_2, <2.11.9-1.el10_4'

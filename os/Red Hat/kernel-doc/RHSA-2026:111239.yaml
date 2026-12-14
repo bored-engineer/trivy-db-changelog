@@ -1,0 +1,62 @@
+Entries:
+    - Affected:
+        - cpe:/a:redhat:enterprise_linux:9
+        - cpe:/a:redhat:enterprise_linux:9::appstream
+        - cpe:/a:redhat:enterprise_linux:9::baseos
+        - cpe:/a:redhat:enterprise_linux:9::crb
+        - cpe:/a:redhat:enterprise_linux:9::extensions
+        - cpe:/a:redhat:enterprise_linux:9::highavailability
+        - cpe:/a:redhat:enterprise_linux:9::nfv
+        - cpe:/a:redhat:enterprise_linux:9::realtime
+        - cpe:/a:redhat:enterprise_linux:9::resilientstorage
+        - cpe:/a:redhat:enterprise_linux:9::sap
+        - cpe:/a:redhat:enterprise_linux:9::sap_hana
+        - cpe:/a:redhat:enterprise_linux:9::supplementary
+        - cpe:/a:redhat:rhel_eus:9.10
+        - cpe:/a:redhat:rhel_eus:9.10::appstream
+        - cpe:/a:redhat:rhel_eus:9.10::baseos
+        - cpe:/a:redhat:rhel_eus:9.10::crb
+        - cpe:/a:redhat:rhel_eus:9.10::extensions
+        - cpe:/a:redhat:rhel_eus:9.10::highavailability
+        - cpe:/a:redhat:rhel_eus:9.10::nfv
+        - cpe:/a:redhat:rhel_eus:9.10::realtime
+        - cpe:/a:redhat:rhel_eus:9.10::resilientstorage
+        - cpe:/a:redhat:rhel_eus:9.10::sap
+        - cpe:/a:redhat:rhel_eus:9.10::sap_hana
+        - cpe:/a:redhat:rhel_eus:9.10::supplementary
+        - cpe:/o:redhat:enterprise_linux:9
+        - cpe:/o:redhat:enterprise_linux:9::baseos
+      Cves:
+        - ID: CVE-2026-139683
+          Severity: HIGH
+        - ID: CVE-2026-53384
+          Severity: MEDIUM
+        - ID: CVE-2026-63916
+          Severity: MEDIUM
+        - ID: CVE-2026-64366
+          Severity: HIGH
+        - ID: CVE-2026-68454
+          Severity: MEDIUM
+        - ID: CVE-2026-80951
+          Severity: HIGH
+        - ID: CVE-2026-89619
+          Severity: MEDIUM
+        - ID: CVE-2026-89620
+          Severity: HIGH
+        - ID: CVE-2026-89999
+          Severity: MEDIUM
+        - ID: CVE-2026-90000
+          Severity: MEDIUM
+        - ID: CVE-2026-90001
+          Severity: MEDIUM
+        - ID: CVE-2026-90230
+          Severity: MEDIUM
+        - ID: CVE-2026-98499
+          Severity: MEDIUM
+        - ID: CVE-2026-99490
+          Severity: MEDIUM
+        - ID: CVE-2026-99491
+          Severity: HIGH
+        - ID: CVE-2026-99567
+          Severity: HIGH
+      FixedVersion: 0:5.14.0-741.33.1.el9_9

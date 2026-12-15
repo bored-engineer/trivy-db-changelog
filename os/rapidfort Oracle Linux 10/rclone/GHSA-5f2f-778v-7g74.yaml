@@ -1,0 +1,4 @@
+PatchedVersions:
+    - 1.76.1-6.el10_3
+VulnerableVersions:
+    - '>=1.70.3-1.el10_1, <1.76.1-6.el10_3'

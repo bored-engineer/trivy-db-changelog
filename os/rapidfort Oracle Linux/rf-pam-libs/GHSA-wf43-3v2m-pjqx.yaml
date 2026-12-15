@@ -1,0 +1,4 @@
+PatchedVersions:
+    - 0:1.7.1-15.rf
+VulnerableVersions:
+    - '>=0:1.7.1-14.fc43.rf, <0:1.7.1-15.rf'

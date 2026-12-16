@@ -49,4 +49,6 @@ Entries:
           Severity: LOW
         - ID: CVE-2026-129538
           Severity: MEDIUM
+        - ID: CVE-2026-15353
+          Severity: LOW
       FixedVersion: 0:5.1.23-1.module+el9.7.0+24111+199d2cc4

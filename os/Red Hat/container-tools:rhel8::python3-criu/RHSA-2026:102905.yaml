@@ -13,6 +13,8 @@ Entries:
           Severity: HIGH
         - ID: CVE-2026-33818
           Severity: HIGH
+        - ID: CVE-2026-39829
+          Severity: HIGH
         - ID: CVE-2026-39831
           Severity: HIGH
         - ID: CVE-2026-39835

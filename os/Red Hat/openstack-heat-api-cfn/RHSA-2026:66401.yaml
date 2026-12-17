@@ -17,4 +17,8 @@ Entries:
           Severity: MEDIUM
         - ID: CVE-2026-32283
           Severity: HIGH
+        - ID: CVE-2026-42997
+          Severity: HIGH
+        - ID: CVE-2026-44918
+          Severity: HIGH
       FixedVersion: 1:16.1.1-17.1.20260713101101.edc6d60.el9ost

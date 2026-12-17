@@ -1,2 +1,4 @@
+PatchedVersions:
+    - 1.6.1-1.el9
 VulnerableVersions:
-    - '>=1.1.0~rc.1-1.el9'
+    - '>=1.1.0~rc.1-1.el9, <1.6.1-1.el9'

@@ -1,0 +1,6 @@
+PatchedVersions:
+    - 8.1.4+echo.1
+VendorIDs:
+    - ECHO-f417-eee0-ab84
+VulnerableVersions:
+    - <8.1.4+echo.1

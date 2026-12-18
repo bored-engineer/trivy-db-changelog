@@ -1,0 +1,2 @@
+VulnerableVersions:
+    - '>=0.9.13-11.el9'

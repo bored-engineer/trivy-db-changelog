@@ -1,0 +1,4 @@
+PatchedVersions:
+    - 8.6.7-1.el9
+VulnerableVersions:
+    - '>=8.0.0-3.el9, <8.6.7-1.el9'

@@ -27,10 +27,26 @@ Entries:
         - cpe:/o:redhat:enterprise_linux:9
         - cpe:/o:redhat:enterprise_linux:9::baseos
       Cves:
+        - ID: CVE-2024-8928
+          Severity: HIGH
         - ID: CVE-2026-128988
           Severity: HIGH
+        - ID: CVE-2026-150387
+          Severity: MEDIUM
+        - ID: CVE-2026-150690
+          Severity: MEDIUM
         - ID: CVE-2026-150691
           Severity: HIGH
+        - ID: CVE-2026-150728
+          Severity: LOW
+        - ID: CVE-2026-150739
+          Severity: HIGH
+        - ID: CVE-2026-151055
+          Severity: MEDIUM
+        - ID: CVE-2026-151056
+          Severity: MEDIUM
         - ID: CVE-2026-151070
           Severity: HIGH
+        - ID: CVE-2026-151083
+          Severity: MEDIUM
       FixedVersion: 0:5.1.23-1.module+el9.7.0+24111+199d2cc4

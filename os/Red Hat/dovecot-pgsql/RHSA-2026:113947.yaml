@@ -1,0 +1,28 @@
+Entries:
+    - Affected:
+        - cpe:/a:redhat:rhel_aus:8.6
+        - cpe:/a:redhat:rhel_aus:8.6::appstream
+        - cpe:/o:redhat:rhel_aus:8.6
+        - cpe:/o:redhat:rhel_aus:8.6::baseos
+      Arches:
+        - x86_64
+      Cves:
+        - ID: CVE-2024-23184
+          Severity: MEDIUM
+        - ID: CVE-2026-27852
+          Severity: HIGH
+        - ID: CVE-2026-33263
+          Severity: HIGH
+        - ID: CVE-2026-33605
+          Severity: HIGH
+        - ID: CVE-2026-40018
+          Severity: HIGH
+        - ID: CVE-2026-40019
+          Severity: HIGH
+        - ID: CVE-2026-42007
+          Severity: HIGH
+        - ID: CVE-2026-42391
+          Severity: HIGH
+        - ID: CVE-2026-73208
+          Severity: HIGH
+      FixedVersion: 1:2.3.16-2.el8_6.3

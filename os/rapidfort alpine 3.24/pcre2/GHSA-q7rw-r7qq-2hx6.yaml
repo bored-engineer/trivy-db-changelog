@@ -1,4 +1,0 @@
-PatchedVersions:
-    - 10.49-r0
-VulnerableVersions:
-    - '>=10.48-r0, <10.49-r0'

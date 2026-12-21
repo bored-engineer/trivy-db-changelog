@@ -1,0 +1,4 @@
+PatchedVersions:
+    - 3.0.18-1.el9
+VulnerableVersions:
+    - '>=3.0.15-1.el9, <3.0.18-1.el9'

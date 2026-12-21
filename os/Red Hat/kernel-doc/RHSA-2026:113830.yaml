@@ -1,0 +1,60 @@
+Entries:
+    - Affected:
+        - cpe:/a:redhat:rhel_e4s:9.6
+        - cpe:/a:redhat:rhel_e4s:9.6::appstream
+        - cpe:/a:redhat:rhel_e4s:9.6::highavailability
+        - cpe:/a:redhat:rhel_e4s:9.6::nfv
+        - cpe:/a:redhat:rhel_e4s:9.6::realtime
+        - cpe:/a:redhat:rhel_e4s:9.6::resilientstorage
+        - cpe:/a:redhat:rhel_e4s:9.6::sap
+        - cpe:/a:redhat:rhel_e4s:9.6::sap_hana
+        - cpe:/a:redhat:rhel_eus:9.6
+        - cpe:/a:redhat:rhel_eus:9.6::appstream
+        - cpe:/a:redhat:rhel_eus:9.6::crb
+        - cpe:/a:redhat:rhel_eus:9.6::highavailability
+        - cpe:/a:redhat:rhel_eus:9.6::nfv
+        - cpe:/a:redhat:rhel_eus:9.6::realtime
+        - cpe:/a:redhat:rhel_eus:9.6::resilientstorage
+        - cpe:/a:redhat:rhel_eus:9.6::sap
+        - cpe:/a:redhat:rhel_eus:9.6::sap_hana
+        - cpe:/a:redhat:rhel_eus:9.6::supplementary
+        - cpe:/o:redhat:rhel_e4s:9.6
+        - cpe:/o:redhat:rhel_e4s:9.6::baseos
+        - cpe:/o:redhat:rhel_eus:9.6
+        - cpe:/o:redhat:rhel_eus:9.6::baseos
+      Cves:
+        - ID: CVE-2026-121876
+          Severity: HIGH
+        - ID: CVE-2026-139120
+          Severity: HIGH
+        - ID: CVE-2026-143638
+          Severity: HIGH
+        - ID: CVE-2026-23007
+          Severity: LOW
+        - ID: CVE-2026-52910
+          Severity: HIGH
+        - ID: CVE-2026-53365
+          Severity: HIGH
+        - ID: CVE-2026-63875
+          Severity: HIGH
+        - ID: CVE-2026-63970
+          Severity: HIGH
+        - ID: CVE-2026-64115
+          Severity: MEDIUM
+        - ID: CVE-2026-64313
+          Severity: MEDIUM
+        - ID: CVE-2026-72083
+          Severity: HIGH
+        - ID: CVE-2026-72084
+          Severity: MEDIUM
+        - ID: CVE-2026-89480
+          Severity: MEDIUM
+        - ID: CVE-2026-89970
+          Severity: MEDIUM
+        - ID: CVE-2026-90003
+          Severity: MEDIUM
+        - ID: CVE-2026-90011
+          Severity: HIGH
+        - ID: CVE-2026-99567
+          Severity: HIGH
+      FixedVersion: 0:5.14.0-570.165.1.el9_6

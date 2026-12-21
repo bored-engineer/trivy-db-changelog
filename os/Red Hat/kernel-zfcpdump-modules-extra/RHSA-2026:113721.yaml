@@ -1,0 +1,58 @@
+Entries:
+    - Affected:
+        - cpe:/a:redhat:enterprise_linux:8
+        - cpe:/a:redhat:enterprise_linux:8::appstream
+        - cpe:/a:redhat:enterprise_linux:8::crb
+        - cpe:/a:redhat:enterprise_linux:8::highavailability
+        - cpe:/a:redhat:enterprise_linux:8::nfv
+        - cpe:/a:redhat:enterprise_linux:8::realtime
+        - cpe:/a:redhat:enterprise_linux:8::resilientstorage
+        - cpe:/a:redhat:enterprise_linux:8::sap
+        - cpe:/a:redhat:enterprise_linux:8::sap_hana
+        - cpe:/a:redhat:enterprise_linux:8::supplementary
+        - cpe:/o:redhat:enterprise_linux:8
+        - cpe:/o:redhat:enterprise_linux:8::baseos
+      Arches:
+        - s390x
+      Cves:
+        - ID: CVE-2026-143160
+          Severity: HIGH
+        - ID: CVE-2026-143526
+          Severity: HIGH
+        - ID: CVE-2026-143527
+          Severity: HIGH
+        - ID: CVE-2026-143587
+          Severity: HIGH
+        - ID: CVE-2026-46324
+          Severity: MEDIUM
+        - ID: CVE-2026-52910
+          Severity: HIGH
+        - ID: CVE-2026-74565
+          Severity: MEDIUM
+        - ID: CVE-2026-80837
+          Severity: HIGH
+        - ID: CVE-2026-80971
+          Severity: MEDIUM
+        - ID: CVE-2026-89786
+          Severity: MEDIUM
+        - ID: CVE-2026-90013
+          Severity: MEDIUM
+        - ID: CVE-2026-97563
+          Severity: MEDIUM
+        - ID: CVE-2026-98853
+          Severity: HIGH
+        - ID: CVE-2026-98899
+          Severity: MEDIUM
+        - ID: CVE-2026-99233
+          Severity: HIGH
+        - ID: CVE-2026-99272
+          Severity: HIGH
+        - ID: CVE-2026-99283
+          Severity: MEDIUM
+        - ID: CVE-2026-99677
+          Severity: HIGH
+        - ID: CVE-2026-99679
+          Severity: HIGH
+        - ID: CVE-2026-99935
+          Severity: HIGH
+      FixedVersion: 0:4.18.0-553.197.1.el8_10

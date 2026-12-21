@@ -1,0 +1,34 @@
+Entries:
+    - Affected:
+        - cpe:/a:redhat:rhel_e4s:8.8
+        - cpe:/a:redhat:rhel_e4s:8.8::appstream
+        - cpe:/a:redhat:rhel_e4s:8.8::highavailability
+        - cpe:/a:redhat:rhel_e4s:8.8::sap
+        - cpe:/a:redhat:rhel_e4s:8.8::sap_hana
+        - cpe:/o:redhat:rhel_e4s:8.8
+        - cpe:/o:redhat:rhel_e4s:8.8::baseos
+      Arches:
+        - ppc64le
+        - x86_64
+      Cves:
+        - ID: CVE-2026-52924
+          Severity: HIGH
+        - ID: CVE-2026-63917
+          Severity: HIGH
+        - ID: CVE-2026-63921
+          Severity: HIGH
+        - ID: CVE-2026-68426
+          Severity: HIGH
+        - ID: CVE-2026-68476
+          Severity: HIGH
+        - ID: CVE-2026-74669
+          Severity: HIGH
+        - ID: CVE-2026-80714
+          Severity: HIGH
+        - ID: CVE-2026-98549
+          Severity: HIGH
+        - ID: CVE-2026-99288
+          Severity: HIGH
+        - ID: CVE-2026-99362
+          Severity: CRITICAL
+      FixedVersion: 0:1-19.el8_8

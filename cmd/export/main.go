@@ -6,6 +6,7 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
+	"hash/maphash"
 	"io"
 	"log"
 	"os"
@@ -14,6 +15,7 @@ import (
 	"path/filepath"
 	"reflect"
 	"regexp"
+	"slices"
 	"sort"
 	"strconv"
 	"strings"
@@ -374,46 +376,173 @@ func (l leaves) mergeLeaf(leafPath string, incoming map[string]any) {
 	}
 }
 
-// emit parses and resolves one leaf key/value pair's stored JSON, undoing
-// trivy-db's storage optimizations so the changelog is human-readable, and
-// merges it into out under its normalized path.
-func emit(cpes map[int]string, out leaves, val []byte, keys ...string) error {
+// leafPath returns the export path for a leaf at the given keys, or "" if the
+// leaf has no value and is skipped. A key unusable as a path segment is an
+// error.
+func leafPath(val []byte, keys ...string) (string, error) {
 	// Skip empty values
 	if len(val) == 0 {
-		return nil
+		return "", nil
 	}
 	for _, key := range keys {
 		if !validSegment(key) {
-			return fmt.Errorf("unusable key %q in %q", key, path.Join(keys...))
+			return "", fmt.Errorf("unusable key %q in %q", key, path.Join(keys...))
 		}
 	}
-	// Parse the JSON so we can manipulate it as needed
+	return path.Join(keys...), nil
+}
+
+// parseLeaf parses one leaf's stored JSON and undoes trivy-db's storage
+// optimizations so the changelog is human-readable.
+func parseLeaf(cpes map[int]string, val []byte) (map[string]any, error) {
 	var parsedVal map[string]any
 	if err := json.Unmarshal(val, &parsedVal); err != nil {
-		return fmt.Errorf("json.Unmarshal failed: %w", err)
+		return nil, fmt.Errorf("json.Unmarshal failed: %w", err)
 	}
-	// Undo trivy-db's storage optimizations so the changelog is human-readable
-	parsedVal = resolveEnums(parsedVal, cpes).(map[string]any)
-	out.mergeLeaf(path.Join(keys...), parsedVal)
+	return resolveEnums(parsedVal, cpes).(map[string]any), nil
+}
+
+// writeLeaf writes one leaf to the fast-import stream.
+func writeLeaf(w io.Writer, leafPath string, val map[string]any) error {
+	prettyVal, err := yaml.Marshal(protectStrings(val))
+	if err != nil {
+		return fmt.Errorf("yaml.Marshal failed: %w", err)
+	}
+	// Errors matter: a write that fails (fast-import gone) stops the
+	// export rather than rendering every remaining leaf into the void.
+	if _, err := fmt.Fprintf(w, "M 100644 inline %s.yaml\ndata %d\n%s\n", leafPath, len(prettyVal), prettyVal); err != nil {
+		return fmt.Errorf("writing the fast-import stream failed: %w", err)
+	}
 	return nil
 }
 
-// dump recurses through a bucket's nested sub-buckets, calling emit for
+// visitFunc is called for every leaf key/value pair, with the keys leading to
+// it (bucketPath, then each normalized bucket key).
+type visitFunc func(val []byte, keys ...string) error
+
+// dump recurses through a bucket's nested sub-buckets, calling visit for
 // every leaf key/value pair under the given path prefix.
-func dump(b *bbolt.Bucket, cpes map[int]string, out leaves, keys ...string) error {
+func dump(b *bbolt.Bucket, visit visitFunc, keys ...string) error {
 	// Recurse into each bucket
 	if err := b.ForEachBucket(func(key []byte) error {
-		return dump(b.Bucket(key), cpes, out, append(keys, normalizeKey(string(key), false))...)
+		return dump(b.Bucket(key), visit, append(keys, normalizeKey(string(key), false))...)
 	}); err != nil {
 		return fmt.Errorf("(*bbolt.Bucket).ForEachBucket for %s failed: %w", path.Join(keys...), err)
 	}
 	// Iterate over each key/value pair
 	if err := b.ForEach(func(key []byte, val []byte) error {
-		return emit(cpes, out, val, append(keys, normalizeKey(string(key), true))...)
+		return visit(val, append(keys, normalizeKey(string(key), true))...)
 	}); err != nil {
 		return fmt.Errorf("(*bbolt.Bucket).ForEach for %s failed: %w", path.Join(keys...), err)
 	}
 	return nil
+}
+
+// walk calls visit for every leaf in the database, in a fixed order
+// (bbolt's byte-sorted one), so repeated walks see the same sequence.
+func walk(tx *bbolt.Tx, visit visitFunc) error {
+	if err := tx.ForEach(func(name []byte, b *bbolt.Bucket) error {
+		switch string(name) {
+		// Ignore the RedHat CPE bucket itself: "repository"/"nvr" are internal
+		// scan-time lookup indices, and "cpe" is now inlined via resolveEnums
+		case "Red Hat CPE":
+			return nil
+		// data-source keys are themselves other top-level bucket names, so
+		// they need the same os/packages split bucketPath applies to those
+		// buckets, not the literal (unsplit) "data-source" case it returns.
+		case "data-source":
+			return b.ForEach(func(key, val []byte) error {
+				return visit(val, append([]string{"data-source"}, bucketPath(string(key))...)...)
+			})
+		}
+		if err := dump(b, visit, bucketPath(string(name))...); err != nil {
+			return fmt.Errorf("dump failed: %w", err)
+		}
+		return nil
+	}); err != nil {
+		return fmt.Errorf("(*bbolt.Tx).ForEach failed: %w", err)
+	}
+	return nil
+}
+
+// writeTree streams every leaf in the database to w as fast-import file
+// commands, without holding the database in memory.
+//
+// normalizeKey can map two distinct bucket keys onto the same path (see
+// leaves/mergeLeaf), so a leaf can't be written until it's known whether
+// another shares its path. Nearly none do, so rather than buffering
+// everything to find out, a first pass over just the paths (no JSON parsing)
+// finds which case-folded paths occur more than once. The second pass writes
+// every other leaf immediately and holds only the colliding ones, merging
+// them exactly as before, in the same walk order, to write at the end. Peak
+// memory is one hash per leaf plus the handful of colliding leaves, instead
+// of every parsed leaf in the database.
+func writeTree(db *bbolt.DB, w io.Writer) error {
+	return db.View(func(tx *bbolt.Tx) error {
+		// Pass 1: hash every leaf's case-folded path. A hash collision only
+		// sends an innocent leaf through the merge path, which is still correct.
+		seed := maphash.MakeSeed()
+		var hashes []uint64
+		if err := walk(tx, func(val []byte, keys ...string) error {
+			p, err := leafPath(val, keys...)
+			if err != nil || p == "" {
+				return err
+			}
+			hashes = append(hashes, maphash.String(seed, strings.ToLower(p)))
+			return nil
+		}); err != nil {
+			return fmt.Errorf("scanning paths failed: %w", err)
+		}
+		slices.Sort(hashes)
+		shared := map[uint64]struct{}{}
+		for i := 1; i < len(hashes); i++ {
+			if hashes[i] == hashes[i-1] {
+				shared[hashes[i]] = struct{}{}
+			}
+		}
+		hashes = nil
+
+		// Load the Red Hat CPE index lookup table so leaves can inline real CPE
+		// strings instead of the space-saving indices Red Hat advisories store
+		cpes, err := redHatCPEs(tx)
+		if err != nil {
+			return fmt.Errorf("redHatCPEs failed: %w", err)
+		}
+
+		// Pass 2: write unshared leaves now, hold shared ones to merge.
+		held := leaves{}
+		if err := walk(tx, func(val []byte, keys ...string) error {
+			p, err := leafPath(val, keys...)
+			if err != nil || p == "" {
+				return err
+			}
+			parsed, err := parseLeaf(cpes, val)
+			if err != nil {
+				return err
+			}
+			if _, ok := shared[maphash.String(seed, strings.ToLower(p))]; ok {
+				held.mergeLeaf(p, parsed)
+				return nil
+			}
+			return writeLeaf(w, p, parsed)
+		}); err != nil {
+			return fmt.Errorf("writing leaves failed: %w", err)
+		}
+
+		// Write the merged leaves in sorted path order so the output stays
+		// deterministic regardless of Go's randomized map iteration order.
+		paths := make([]string, 0, len(held))
+		for p := range held {
+			paths = append(paths, p)
+		}
+		sort.Strings(paths) // by folded path, which is as deterministic as any
+		for _, p := range paths {
+			if err := writeLeaf(w, held[p].path, held[p].val); err != nil {
+				return err
+			}
+		}
+		return nil
+	})
 }
 
 func export(ctx context.Context, ref name.Reference) error {
@@ -552,65 +681,8 @@ func export(ctx context.Context, ref name.Reference) error {
 	// Delete all existing files so we're starting fresh (filedeleteall)
 	fmt.Fprintf(stdout, "deleteall\n")
 
-	// Loop over each bucket in the database, buffering every leaf in out
-	// instead of writing it immediately: normalizeKey can map two distinct
-	// bucket keys onto the same path (see leaves/mergeLeaf), so every write
-	// has to go through one merge step before anything is final.
-	out := leaves{}
-	if err := db.View(func(tx *bbolt.Tx) error {
-		// Load the Red Hat CPE index lookup table so dump can inline real CPE
-		// strings instead of the space-saving indices Red Hat advisories store
-		cpes, err := redHatCPEs(tx)
-		if err != nil {
-			return fmt.Errorf("redHatCPEs failed: %w", err)
-		}
-		if err := tx.ForEach(func(name []byte, b *bbolt.Bucket) error {
-			switch string(name) {
-			// Ignore the RedHat CPE bucket itself: "repository"/"nvr" are internal
-			// scan-time lookup indices, and "cpe" is now inlined via resolveEnums
-			case "Red Hat CPE":
-				return nil
-			// data-source keys are themselves other top-level bucket names, so
-			// they need the same os/packages split bucketPath applies to those
-			// buckets, not the literal (unsplit) "data-source" case it returns.
-			case "data-source":
-				return b.ForEach(func(key, val []byte) error {
-					return emit(cpes, out, val, append([]string{"data-source"}, bucketPath(string(key))...)...)
-				})
-			}
-			if err := dump(b, cpes, out, bucketPath(string(name))...); err != nil {
-				return fmt.Errorf("dump failed: %w", err)
-			}
-			return nil
-		}); err != nil {
-			return fmt.Errorf("(*bbolt.Tx).ForEach failed: %w", err)
-		}
-		return nil
-	}); err != nil {
-		return fmt.Errorf("(*bbolt.DB).View failed: %w", err)
-	}
-
-	// Write every buffered leaf out, in sorted path order so the export -
-	// and its diffs - stay deterministic regardless of Go's randomized map
-	// iteration order.
-	paths := make([]string, 0, len(out))
-	for p := range out {
-		paths = append(paths, p)
-	}
-	sort.Strings(paths) // by folded path, which is as deterministic as any
-	for _, p := range paths {
-		prettyVal, err := yaml.Marshal(protectStrings(out[p].val))
-		if err != nil {
-			return fmt.Errorf("yaml.Marshal failed: %w", err)
-		}
-		// Errors matter: a write that fails (fast-import gone) stops the
-		// export rather than rendering every remaining leaf into the void.
-		if _, err := fmt.Fprintf(stdout, "M 100644 inline %s.yaml\ndata %d\n%s\n", out[p].path, len(prettyVal), prettyVal); err != nil {
-			return fmt.Errorf("writing the fast-import stream failed: %w", err)
-		}
-	}
-
-	return nil
+	// Stream every leaf out (see writeTree)
+	return writeTree(db, stdout)
 }
 
 func main() {

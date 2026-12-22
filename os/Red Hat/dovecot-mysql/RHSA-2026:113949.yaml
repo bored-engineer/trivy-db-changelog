@@ -1,0 +1,62 @@
+Entries:
+    - Affected:
+        - cpe:/a:redhat:rhel_e4s:8.8
+        - cpe:/a:redhat:rhel_e4s:8.8::appstream
+        - cpe:/a:redhat:rhel_e4s:8.8::highavailability
+        - cpe:/a:redhat:rhel_e4s:8.8::sap
+        - cpe:/a:redhat:rhel_e4s:8.8::sap_hana
+        - cpe:/o:redhat:rhel_e4s:8.8
+        - cpe:/o:redhat:rhel_e4s:8.8::baseos
+      Arches:
+        - ppc64le
+        - x86_64
+      Cves:
+        - ID: CVE-2024-23184
+          Severity: MEDIUM
+        - ID: CVE-2026-27852
+          Severity: HIGH
+        - ID: CVE-2026-33263
+          Severity: HIGH
+        - ID: CVE-2026-33605
+          Severity: HIGH
+        - ID: CVE-2026-40018
+          Severity: HIGH
+        - ID: CVE-2026-40019
+          Severity: HIGH
+        - ID: CVE-2026-42007
+          Severity: HIGH
+        - ID: CVE-2026-42391
+          Severity: HIGH
+        - ID: CVE-2026-73208
+          Severity: HIGH
+      FixedVersion: 1:2.3.16-3.el8_8.3
+    - Affected:
+        - cpe:/a:redhat:rhel_tus:8.8
+        - cpe:/a:redhat:rhel_tus:8.8::appstream
+        - cpe:/a:redhat:rhel_tus:8.8::highavailability
+        - cpe:/a:redhat:rhel_tus:8.8::nfv
+        - cpe:/a:redhat:rhel_tus:8.8::realtime
+        - cpe:/o:redhat:rhel_tus:8.8
+        - cpe:/o:redhat:rhel_tus:8.8::baseos
+      Arches:
+        - x86_64
+      Cves:
+        - ID: CVE-2024-23184
+          Severity: MEDIUM
+        - ID: CVE-2026-27852
+          Severity: HIGH
+        - ID: CVE-2026-33263
+          Severity: HIGH
+        - ID: CVE-2026-33605
+          Severity: HIGH
+        - ID: CVE-2026-40018
+          Severity: HIGH
+        - ID: CVE-2026-40019
+          Severity: HIGH
+        - ID: CVE-2026-42007
+          Severity: HIGH
+        - ID: CVE-2026-42391
+          Severity: HIGH
+        - ID: CVE-2026-73208
+          Severity: HIGH
+      FixedVersion: 1:2.3.16-3.el8_8.3

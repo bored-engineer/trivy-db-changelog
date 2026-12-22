@@ -1,0 +1,39 @@
+Entries:
+    - Affected:
+        - cpe:/a:redhat:ceph_storage:8.0
+        - cpe:/a:redhat:ceph_storage:8.0::el9
+        - cpe:/a:redhat:ceph_storage:8.1
+        - cpe:/a:redhat:ceph_storage:8.1::el9
+      Arches:
+        - aarch64
+        - ppc64le
+        - s390x
+        - x86_64
+      Cves:
+        - ID: CVE-2019-10790
+          Severity: HIGH
+        - ID: CVE-2021-23358
+          Severity: HIGH
+        - ID: CVE-2021-43565
+          Severity: MEDIUM
+        - ID: CVE-2021-44716
+          Severity: HIGH
+        - ID: CVE-2022-27191
+          Severity: MEDIUM
+        - ID: CVE-2023-28155
+          Severity: MEDIUM
+        - ID: CVE-2024-11831
+          Severity: MEDIUM
+        - ID: CVE-2024-21538
+          Severity: LOW
+        - ID: CVE-2024-47866
+          Severity: HIGH
+        - ID: CVE-2025-59436
+          Severity: LOW
+        - ID: CVE-2025-59437
+          Severity: MEDIUM
+        - ID: CVE-2025-64718
+          Severity: MEDIUM
+        - ID: CVE-2026-27601
+          Severity: MEDIUM
+      FixedVersion: 0:0.24.0-1.el9cp

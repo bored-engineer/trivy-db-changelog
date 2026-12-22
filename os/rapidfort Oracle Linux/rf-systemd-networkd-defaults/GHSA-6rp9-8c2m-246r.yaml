@@ -1,0 +1,2 @@
+VulnerableVersions:
+    - '>=262~rc1-14.rf'

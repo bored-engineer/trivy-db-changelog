@@ -1,0 +1,45 @@
+Entries:
+    - Affected:
+        - cpe:/a:redhat:openshift:4.17
+        - cpe:/a:redhat:openshift:4.17::el8
+      Arches:
+        - aarch64
+        - ppc64le
+        - s390x
+        - x86_64
+      Cves:
+        - ID: CVE-2025-47907
+          Severity: MEDIUM
+        - ID: CVE-2026-33814
+          Severity: HIGH
+        - ID: CVE-2026-35469
+          Severity: HIGH
+        - ID: CVE-2026-39821
+          Severity: HIGH
+        - ID: CVE-2026-78659
+          Severity: MEDIUM
+        - ID: CVE-2026-78669
+          Severity: HIGH
+      FixedVersion: 0:4.17.0-202612110122.p2.g4bdd7f6.assembly.stream.el8
+    - Affected:
+        - cpe:/a:redhat:openshift:4.17
+        - cpe:/a:redhat:openshift:4.17::el9
+      Arches:
+        - aarch64
+        - ppc64le
+        - s390x
+        - x86_64
+      Cves:
+        - ID: CVE-2025-47907
+          Severity: MEDIUM
+        - ID: CVE-2026-33814
+          Severity: HIGH
+        - ID: CVE-2026-35469
+          Severity: HIGH
+        - ID: CVE-2026-39821
+          Severity: HIGH
+        - ID: CVE-2026-78659
+          Severity: MEDIUM
+        - ID: CVE-2026-78669
+          Severity: HIGH
+      FixedVersion: 0:4.17.0-202612110122.p2.g4bdd7f6.assembly.stream.el9

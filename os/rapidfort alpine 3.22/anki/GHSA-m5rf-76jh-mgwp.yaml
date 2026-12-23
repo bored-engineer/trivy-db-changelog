@@ -1,0 +1,4 @@
+PatchedVersions:
+    - 26.08.1-r0
+VulnerableVersions:
+    - '>=25.02.7-r0, <26.08.1-r0'

@@ -1,7 +1,6 @@
 #!/usr/bin/env bash
-# Appends the digests in $DIGESTS (a JSON array of "sha256:..." strings, as
-# produced by the cron workflow's discover job, oldest first) onto the
-# "changelog" branch: one commit per digest, reusing the exact tree that
+# Appends every exported digest that isn't on the "changelog" branch yet to
+# it, in upstream order: one commit per digest, reusing the exact tree that
 # cmd/export already built under refs/raw/<digest>, chained chronologically
 # (plain single parent) instead of left as disconnected orphan commits.
 # Each commit's message carries an "Export-Commit: <sha>" trailer pointing
@@ -33,10 +32,30 @@
 # something a browsing human would know to reach for. A linear chain has no
 # such ambiguity: ordinary `git log -- <path>` just works.
 #
-# Deliberately avoids fetching the full history: only the changelog branch's
-# current tip commit (no tree) and each new digest's commit+tree (no blobs)
-# are pulled, so a run's network cost stays proportional to the few digests
-# it's adding, not to the size of the branch's history.
+# What to append is worked out here, from $UPSTREAM_TSV (every upstream
+# digest as "<created_at>\t<digest>" lines, oldest first), the refs/raw/* refs
+# that exist and the digests already on the branch - never from the list of
+# digests one cron run set out to export. Runs overlap and exports fail, so
+# that list says nothing about what's on the branch by the time this runs:
+# appending it blindly is how three overlapping runs on 2026-12-21 chained 4
+# digests twice and put 2026-11-29 builds after 2026-12-20 ones. The rules:
+#
+#   - A digest already on the branch is never chained again.
+#   - Nothing is chained past a gap: if a digest hasn't been exported yet,
+#     every later one is held back (with a warning) until it has been. The
+#     next cron run retries the export, and whichever run fills the gap then
+#     chains everything that was waiting.
+#   - A digest older than the newest one on the branch is never appended. It
+#     would show up as a revert to old data followed by a re-revert, and
+#     putting it where it belongs takes a rewrite of the branch, which is
+#     left to a human (reexport.sh rebuild). It's reported on every run.
+#
+# Deliberately avoids fetching trees or blobs it doesn't need: only the
+# changelog branch's commits (no trees - a few MB for the whole history) and
+# each new digest's commit+tree (no blobs) are pulled.
+#
+# CHANGELOG_REF overrides the ref to append to (default
+# refs/heads/changelog), for trying this out on a disposable ref.
 #
 # Run from the repository root (e.g. $GITHUB_WORKSPACE); creates and removes
 # a "work" subdirectory there to build the branch in.
@@ -50,7 +69,10 @@ export GIT_TERMINAL_PROMPT=0
 
 : "${GITHUB_REPOSITORY:?}"
 : "${GITHUB_TOKEN:?}"
-: "${DIGESTS:?}"
+: "${UPSTREAM_TSV:?}"
+CHANGELOG_REF="${CHANGELOG_REF:-refs/heads/changelog}"
+upstream="$(cd "$(dirname "$UPSTREAM_TSV")" && pwd)/$(basename "$UPSTREAM_TSV")"
+[ -s "$upstream" ] || { echo "$UPSTREAM_TSV is missing or empty" >&2; exit 1; }
 
 BOT_NAME="trivy-db-changelog"
 BOT_EMAIL="41898282+github-actions[bot]@users.noreply.github.com"
@@ -75,41 +97,78 @@ generator_sha="$(git -C "$scripts_dir" rev-parse HEAD)"
 
 for attempt in 1 2 3; do
   rm -rf work && git init -q work
+  # Not `( ... ) && exit 0`: that would disable `set -e` inside the subshell.
+  set +e
   (
+    set -e
     cd work
 
-    # Fetch every new digest's commit+trees (no blobs) BEFORE the changelog
-    # tip. Fetching the tip first (tree:0, so none of its trees) leaves git
-    # negotiating with a "have" whose trees we don't actually have: the
-    # server then leaves out every subtree a new digest shares with the tip
-    # (e.g. an unchanged data-source/), and the overlay's mktree below fails
-    # with "entry 'data-source' object ... is unavailable". That failed every
-    # cron run's changelog job from the single-parent revert onward.
-    fetched=()
-    while read -r digest; do
-      ref="refs/raw/${digest/sha256:/sha256-}"
-      # A matrix leg exporting this digest may have failed (fail-fast is
-      # off): skip it here rather than aborting the whole run, since it'll
-      # just get picked up again (and chained in) by a future cron run.
-      if ! git fetch -q --filter=blob:none "$remote" "$ref:$ref"; then
-        echo "skipping $digest: export did not produce $ref" >&2
-        continue
-      fi
-      fetched+=("$digest")
-    done < <(printf '%s' "$DIGESTS" | jq -r '.[]')
+    # One listing for both, so the tip and the exported digests are consistent.
+    git ls-remote "$remote" "$CHANGELOG_REF" 'refs/raw/*' > refs.txt
+    tip=$(awk -v ref="$CHANGELOG_REF" '$2 == ref {print $1}' refs.txt)
+    sed -n 's#^.*refs/raw/sha256-#sha256:#p' refs.txt > exported.txt
 
-    # Current changelog tip, if any (no tree/blobs: we only chain onto its
-    # hash, never read its contents).
-    git fetch -q --filter=tree:0 --depth=1 "$remote" refs/heads/changelog:refs/heads/changelog 2>/dev/null || true
-    parent=$(git rev-parse --verify --quiet refs/heads/changelog || true)
-
-    if [ "${#fetched[@]}" -eq 0 ]; then
-      echo "none of the digests were exported; nothing to chain" >&2
-      exit 0
+    # The digests on the branch, from its commits' subjects.
+    parent=""
+    : > chained.txt
+    if [ -n "$tip" ]; then
+      git fetch -q --filter=tree:0 "$remote" "$CHANGELOG_REF:refs/heads/changelog"
+      parent=$(git rev-parse --verify refs/heads/changelog)
+      git log --format=%s "$parent" | sed -n 's/^.*@\(sha256:[0-9a-f]*\)$/\1/p' > chained.txt
     fi
 
-    for digest in ${fetched[@]+"${fetched[@]}"}; do
-      ref="refs/raw/${digest/sha256:/sha256-}"
+    # Sorts the upstream digests into "chain", "held" (exported, but behind
+    # the "gap" digest) and "late" (exported, but older than the newest
+    # digest on the branch).
+    awk '
+      FILENAME == ARGV[1] { exported[$1]; next }
+      FILENAME == ARGV[2] { chained[$1]; onbranch++; next }
+      { digest[++n] = $2; if ($2 in chained) newest = n }
+      END {
+        for (i = 1; i <= n; i++) {
+          d = digest[i]
+          if (d in chained) continue
+          if (!(d in exported)) { if (i > newest && !gap) gap = d; continue }
+          if (i < newest) print "late", d
+          else if (gap) { if (!held++) print "gap", gap; print "held", d }
+          else print "chain", d
+        }
+        # A branch none of whose digests are known upstream has no position
+        # to append at; everything would look new.
+        if (!newest && onbranch) exit 3
+      }' exported.txt chained.txt "$upstream" > plan.txt \
+      || { echo "can't place $CHANGELOG_REF in the upstream order; not touching it" >&2; exit 1; }
+
+    late=$(awk '$1 == "late" {print $2}' plan.txt)
+    if [ -n "$late" ]; then
+      echo "::warning::not chained, older than the newest digest on the changelog (needs reexport.sh rebuild):" $late
+    fi
+    gap=$(awk '$1 == "gap" {print $2}' plan.txt)
+    if [ -n "$gap" ]; then
+      echo "::warning::holding back $(grep -c '^held ' plan.txt) exported digest(s) until $gap, which comes before them, is exported"
+    fi
+
+    digests=()
+    refspecs=()
+    while read -r digest; do
+      digests+=("$digest")
+      refspecs+=("refs/raw/${digest/:/-}:refs/raw/${digest/:/-}")
+    done < <(awk '$1 == "chain" {print $2}' plan.txt)
+    if [ "${#digests[@]}" -eq 0 ]; then
+      echo "nothing to chain"
+      exit 0
+    fi
+    echo "chaining ${#digests[@]} digest(s)"
+
+    # noop negotiation: don't offer the changelog commits as "have"s. We don't
+    # have their trees, but the server would assume we do and leave out every
+    # subtree a new digest shares with them (e.g. an unchanged data-source/);
+    # the overlay's mktree below then fails with "entry 'data-source' object
+    # ... is unavailable".
+    git -c fetch.negotiationAlgorithm=noop fetch -q --filter=blob:none "$remote" "${refspecs[@]}"
+
+    for digest in "${digests[@]}"; do
+      ref="refs/raw/${digest/:/-}"
       tree=$(git rev-parse "$ref^{tree}")
       ref_sha=$(git rev-parse "$ref")
       message=$(git log -1 --format=%B "$ref")
@@ -148,16 +207,18 @@ for attempt in 1 2 3; do
           GIT_COMMITTER_NAME="$BOT_NAME" GIT_COMMITTER_EMAIL="$BOT_EMAIL" \
           git commit-tree "$tree" -p "$parent" -m "docs: update changelog README and workflows" -m "Export-Commit: $generator_sha")
 
-    # This subshell runs under `&&` below, which disables `set -e` inside it,
-    # so a failed step above doesn't stop the script. An empty $tip would then
-    # make the push below a branch *delete* ("refusing to delete the current
-    # branch", seen in every failed cron run) - check explicitly.
+    # An empty $tip would make this push a branch *delete*.
     [ -n "$tip" ] || { echo "failed to build the changelog tip" >&2; exit 1; }
-    git push "$remote" "$tip:refs/heads/changelog"
-  ) && exit 0
+    # No --force: if another run pushed first this is rejected, and the next
+    # attempt works out what's left to chain from the new tip.
+    git push "$remote" "$tip:$CHANGELOG_REF"
+  )
+  status=$?
+  set -e
+  [ "$status" -ne 0 ] || exit 0
 
-  echo "push rejected (attempt $attempt), retrying from the new tip..." >&2
+  echo "attempt $attempt failed, retrying from the current tip..." >&2
 done
 
-echo "failed to push changelog branch after 3 attempts" >&2
+echo "failed to update the changelog branch after 3 attempts" >&2
 exit 1

@@ -37,22 +37,48 @@ history instead of cross-referencing a dozen separate trackers.
 ```console
 $ git log --first-parent --diff-filter=A --format='%cI' changelog -- vulnerability/CVE-2026-114938.yaml
 2026-11-18T07:15:21Z
-$ git log --first-parent --diff-filter=A --format='%cI' changelog -- 'os/wolfi/openjdk-17/CVE-2026-114938.yaml'
-2026-11-19T07:06:49Z
+$ git log --first-parent -S'FixedVersion' --format='%cI' changelog -- 'os/debian 12/openjdk-17/CVE-2026-114938.yaml'
+2026-11-19T19:04:59Z
 ```
 
-| When (UTC)           | What |
-|-----------------------|------|
-| 2026-11-17            | Disclosed publicly by [Calif](https://calif.io/java4shell); [CVE-2026-114938](https://www.tenable.com/blog/java4shell-cve-2026-114938-frequently-asked-questions-about-openjdk-rce-vulnerability) assigned |
-| 2026-11-18T07:15:21Z  | Added to trivy-db's `vulnerability` bucket — and to Debian 12 and 13's `openjdk-17`/`openjdk-21` packages — in the very next build after disclosure |
-| 2026-11-18T19:07:09Z  | Alpine 3.24 and edge's `openjdk17` |
-| 2026-11-19T01:05:40Z  | Ubuntu 24.04 and 26.04's `openjdk-17` |
-| 2026-11-19T07:06:49Z  | Wolfi's and Chainguard's `openjdk-17`, and Amazon Linux 2023's `java-17-amazon-corretto` |
-| 2026-11-20T01:04:07Z  | Oracle Linux 9's `java-17-openjdk` |
+The second command searches for `FixedVersion` rather than for the file being
+added, because the two can differ: Debian and Ubuntu were first listed with an
+empty record (`{}`: affected, no fix yet) and only gained a fixed version in a
+later build.
 
-As of this writing, Red Hat's own `java-17-openjdk` had no advisory for it
-yet — the same `git log` against `os/Red\ Hat` instead of a guess is how
-you'd check whether that's still true.
+| First build (UTC)     | What changed in trivy-db |
+|-----------------------|------|
+| 2026-11-17            | *Disclosed publicly by [Calif](https://calif.io/java4shell); [CVE-2026-114938](https://www.tenable.com/blog/java4shell-cve-2026-114938-frequently-asked-questions-about-openjdk-rce-vulnerability) assigned* |
+| 2026-11-18T07:15:21Z  | CVE added with severity `UNKNOWN`; Debian 11–14 listed as affected, no fix |
+| 2026-11-18T19:07:09Z  | Severity raised to `CRITICAL` (Red Hat CVSS 9.8); **Alpine** 3.24 and edge fixed; Red Hat Enterprise Linux 8 and 9 listed as affected, no fix |
+| 2026-11-19T01:05:40Z  | **Alpine** 3.23 fixed; Ubuntu listed as affected, no fix |
+| 2026-11-19T07:06:49Z  | **Ubuntu** (18.04 ESM through 26.10), **Wolfi**, **Chainguard** and **Amazon Linux 2023** fixed; **Red Hat**'s first advisory, for `java-25-openjdk` (RHSA-2026:100571) |
+| 2026-11-19T13:02:29Z  | **Debian 13** (DSA-6639-1, DSA-6640-1), **Amazon Linux 2** and **openSUSE Tumbleweed** fixed |
+| 2026-11-19T19:04:59Z  | **Debian 12** (DLA-4917-1) fixed; **Red Hat** `java-17-openjdk` (RHSA-2026:100563, RHSA-2026:100564) and `java-21-openjdk` (RHSA-2026:100567) fixed |
+| 2026-11-20T01:04:07Z  | **AlmaLinux** 8, 9 and 10 and **Oracle Linux** 8 and 9 fixed |
+| 2026-11-20T13:11:33Z  | **Rocky Linux 8** fixed |
+| 2026-11-20T18:59:53Z  | **Oracle Linux 10** fixed |
+| 2026-11-21T13:02:47Z  | **SUSE Linux Enterprise** 15.4 through 15.7 fixed |
+| 2026-11-23T13:07:53Z  | First **openSUSE Leap** 16.0 and 16.1 fixes (`java-17-openjdk`) |
+| 2026-11-26T13:14:47Z  | **SUSE Linux Enterprise 16.1** fixed; 16.0 followed over the next two days |
+| 2026-12-02T19:16:36Z  | **Photon OS 5.0** `openjdk21` fixed |
+| 2026-12-06T01:12:45Z  | **Debian 14** `openjdk-21` fixed |
+
+As of the 2026-12-23T07:13:21Z build, Debian 11's `openjdk-17` and Debian 14's
+`openjdk-25` were still listed without a fix, and Rocky Linux 9 and 10 had no
+entry for this CVE at all.
+
+Not every vendor's records are filed under the CVE ID. Red Hat's are renamed
+once a fix ships: `os/Red Hat/java-17-openjdk/CVE-2026-114938.yaml` was deleted
+in the same build that added the `RHSA-*.yaml` files listing the CVE inside
+them. SUSE's and openSUSE's are filed under the advisory ID from the start, with
+the CVE named in the matching `vulnerability/SUSE-SU-*.yaml` or
+`vulnerability/openSUSE-SU-*.yaml` record. For those, look at the package's
+directory instead of a single file:
+
+```console
+$ git log --first-parent --name-status changelog -- 'os/Red Hat/java-17-openjdk/'
+```
 
 ## How it works
 

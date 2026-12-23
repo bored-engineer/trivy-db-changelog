@@ -1,0 +1,83 @@
+Entries:
+    - Affected:
+        - cpe:/a:redhat:jboss_enterprise_web_server:6.0
+        - cpe:/a:redhat:jboss_enterprise_web_server:6.0::el8
+        - cpe:/a:redhat:jboss_enterprise_web_server:6.1
+        - cpe:/a:redhat:jboss_enterprise_web_server:6.1::el8
+        - cpe:/a:redhat:jboss_enterprise_web_server:6.2
+        - cpe:/a:redhat:jboss_enterprise_web_server:6.2::el8
+        - cpe:/a:redhat:jboss_enterprise_web_server:6.3
+        - cpe:/a:redhat:jboss_enterprise_web_server:6.3::el8
+      Cves:
+        - ID: CVE-2026-101296
+          Severity: HIGH
+        - ID: CVE-2026-101356
+          Severity: MEDIUM
+        - ID: CVE-2026-116600
+          Severity: HIGH
+        - ID: CVE-2026-116830
+          Severity: HIGH
+        - ID: CVE-2026-118028
+          Severity: HIGH
+        - ID: CVE-2026-121649
+          Severity: HIGH
+        - ID: CVE-2026-74048
+          Severity: LOW
+        - ID: CVE-2026-74049
+          Severity: LOW
+        - ID: CVE-2026-75973
+          Severity: LOW
+        - ID: CVE-2026-77756
+          Severity: LOW
+        - ID: CVE-2026-77762
+          Severity: LOW
+        - ID: CVE-2026-78437
+          Severity: LOW
+        - ID: CVE-2026-87022
+          Severity: LOW
+        - ID: CVE-2026-88041
+          Severity: LOW
+        - ID: CVE-2026-93446
+          Severity: MEDIUM
+      FixedVersion: 0:10.1.63-1.redhat_00001.1.el8jws
+    - Affected:
+        - cpe:/a:redhat:jboss_enterprise_web_server:6.0
+        - cpe:/a:redhat:jboss_enterprise_web_server:6.0::el9
+        - cpe:/a:redhat:jboss_enterprise_web_server:6.1
+        - cpe:/a:redhat:jboss_enterprise_web_server:6.1::el9
+        - cpe:/a:redhat:jboss_enterprise_web_server:6.2
+        - cpe:/a:redhat:jboss_enterprise_web_server:6.2::el9
+        - cpe:/a:redhat:jboss_enterprise_web_server:6.3
+        - cpe:/a:redhat:jboss_enterprise_web_server:6.3::el9
+      Cves:
+        - ID: CVE-2026-101296
+          Severity: HIGH
+        - ID: CVE-2026-101356
+          Severity: MEDIUM
+        - ID: CVE-2026-116600
+          Severity: HIGH
+        - ID: CVE-2026-116830
+          Severity: HIGH
+        - ID: CVE-2026-118028
+          Severity: HIGH
+        - ID: CVE-2026-121649
+          Severity: HIGH
+        - ID: CVE-2026-74048
+          Severity: LOW
+        - ID: CVE-2026-74049
+          Severity: LOW
+        - ID: CVE-2026-75973
+          Severity: LOW
+        - ID: CVE-2026-77756
+          Severity: LOW
+        - ID: CVE-2026-77762
+          Severity: LOW
+        - ID: CVE-2026-78437
+          Severity: LOW
+        - ID: CVE-2026-87022
+          Severity: LOW
+        - ID: CVE-2026-88041
+          Severity: LOW
+        - ID: CVE-2026-93446
+          Severity: MEDIUM
+      FixedVersion: 0:10.1.63-1.redhat_00001.1.el9jws

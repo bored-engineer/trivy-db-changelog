@@ -1,0 +1,10 @@
+Entries:
+    - Affected:
+        - cpe:/a:redhat:openshift:4.19
+        - cpe:/a:redhat:openshift:4.19::el9
+      Arches:
+        - x86_64
+      Cves:
+        - ID: CVE-2026-78667
+          Severity: HIGH
+      FixedVersion: 0:4.19.59-202612141238.p0.g4e2d528.assembly.4.19.59.el9

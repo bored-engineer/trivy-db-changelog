@@ -1,0 +1,35 @@
+Entries:
+    - Affected:
+        - cpe:/a:redhat:rhel_e4s:9.4
+        - cpe:/a:redhat:rhel_e4s:9.4::appstream
+        - cpe:/a:redhat:rhel_e4s:9.4::highavailability
+        - cpe:/a:redhat:rhel_e4s:9.4::nfv
+        - cpe:/a:redhat:rhel_e4s:9.4::realtime
+        - cpe:/a:redhat:rhel_e4s:9.4::resilientstorage
+        - cpe:/a:redhat:rhel_e4s:9.4::sap
+        - cpe:/a:redhat:rhel_e4s:9.4::sap_hana
+        - cpe:/o:redhat:rhel_e4s:9.4
+        - cpe:/o:redhat:rhel_e4s:9.4::baseos
+      Arches:
+        - aarch64
+        - ppc64le
+        - s390x
+        - x86_64
+      Cves:
+        - ID: CVE-2026-107814
+          Severity: HIGH
+        - ID: CVE-2026-107818
+          Severity: HIGH
+        - ID: CVE-2026-107821
+          Severity: MEDIUM
+        - ID: CVE-2026-107823
+          Severity: HIGH
+        - ID: CVE-2026-85746
+          Severity: HIGH
+        - ID: CVE-2026-86047
+          Severity: HIGH
+        - ID: CVE-2026-92262
+          Severity: HIGH
+        - ID: CVE-2026-97380
+          Severity: HIGH
+      FixedVersion: 3:10.11.19-1.module+el9.4.0+25471+86b1e977

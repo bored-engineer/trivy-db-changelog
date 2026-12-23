@@ -1,0 +1,4 @@
+PatchedVersions:
+    - 2.6.2-sp999+incompatible
+VulnerableVersions:
+    - '>=2.6.2-sp0+incompatible, <2.6.2-sp999+incompatible'

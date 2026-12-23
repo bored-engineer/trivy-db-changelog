@@ -1,0 +1,10 @@
+PatchedVersions:
+    - 3.1.0+echo.1
+    - 3.1.0+echo.1
+    - 3.1.4+echo.1
+VendorIDs:
+    - ECHO-7021-944f-9028
+VulnerableVersions:
+    - '>=2.18.0, <3.1.0+echo.1'
+    - '>=2.21.0, <3.1.0+echo.1'
+    - '>=3.1.4, <3.1.4+echo.1'

@@ -1,0 +1,44 @@
+Entries:
+    - Affected:
+        - cpe:/a:redhat:enterprise_linux:8
+        - cpe:/a:redhat:enterprise_linux:8::appstream
+        - cpe:/a:redhat:enterprise_linux:8::crb
+        - cpe:/a:redhat:enterprise_linux:8::highavailability
+        - cpe:/a:redhat:enterprise_linux:8::nfv
+        - cpe:/a:redhat:enterprise_linux:8::realtime
+        - cpe:/a:redhat:enterprise_linux:8::resilientstorage
+        - cpe:/a:redhat:enterprise_linux:8::sap
+        - cpe:/a:redhat:enterprise_linux:8::sap_hana
+        - cpe:/a:redhat:enterprise_linux:8::supplementary
+        - cpe:/o:redhat:enterprise_linux:8
+        - cpe:/o:redhat:enterprise_linux:8::baseos
+      Cves:
+        - ID: CVE-2026-123873
+          Severity: LOW
+        - ID: CVE-2026-143884
+          Severity: MEDIUM
+        - ID: CVE-2026-143937
+          Severity: MEDIUM
+        - ID: CVE-2026-143938
+          Severity: MEDIUM
+        - ID: CVE-2026-143940
+          Severity: MEDIUM
+        - ID: CVE-2026-143941
+          Severity: HIGH
+        - ID: CVE-2026-143942
+          Severity: HIGH
+        - ID: CVE-2026-143943
+          Severity: HIGH
+        - ID: CVE-2026-143947
+          Severity: MEDIUM
+        - ID: CVE-2026-143948
+          Severity: HIGH
+        - ID: CVE-2026-144275
+          Severity: MEDIUM
+        - ID: CVE-2026-144276
+          Severity: MEDIUM
+        - ID: CVE-2026-144277
+          Severity: MEDIUM
+        - ID: CVE-2026-144283
+          Severity: MEDIUM
+      FixedVersion: 1:22.24.0-1.module+el8.10.0+25594+01b76e1c

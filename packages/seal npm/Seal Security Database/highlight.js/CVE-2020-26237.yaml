@@ -1,0 +1,4 @@
+PatchedVersions:
+    - 9.15.10-sp1
+VulnerableVersions:
+    - '>=9.15.10-sp0, <9.15.10-sp1'

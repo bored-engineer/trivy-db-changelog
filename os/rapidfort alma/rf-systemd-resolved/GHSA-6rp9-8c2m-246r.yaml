@@ -1,2 +1,4 @@
+PatchedVersions:
+    - 262~rc1-15.rf
 VulnerableVersions:
-    - '>=262~rc1-14.rf'
+    - '>=262~rc1-14.rf, <262~rc1-15.rf'

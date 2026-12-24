@@ -1,5 +1,4 @@
+PatchedVersions:
+    - 10.47-13.rf
 VulnerableVersions:
-    - '>=10.47-10.rf.fc43'
-    - '>=10.47-11.rf.fc43'
-    - '>=10.47-12.rf.fc43'
-    - '>=10.47-13.rf'
+    - '>=10.47-10.rf.fc43, <10.47-13.rf'

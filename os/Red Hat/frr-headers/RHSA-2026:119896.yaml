@@ -1,0 +1,8 @@
+Entries:
+    - Affected:
+        - cpe:/o:redhat:enterprise_linux:9
+        - cpe:/o:redhat:enterprise_linux:9::fastdatapath
+      Cves:
+        - ID: CVE-2026-119776
+          Severity: HIGH
+      FixedVersion: 0:10.7.1-5.el9fdp

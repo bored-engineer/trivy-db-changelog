@@ -1,0 +1,7 @@
+PatchedVersions:
+    - v4.0.4+echo.1
+VendorIDs:
+    - GO-2026-6813
+    - ECHO-742b-c1f5-50d8
+VulnerableVersions:
+    - <v4.0.4+echo.1

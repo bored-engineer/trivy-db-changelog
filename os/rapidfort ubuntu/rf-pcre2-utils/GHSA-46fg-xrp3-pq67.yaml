@@ -1,0 +1,4 @@
+PatchedVersions:
+    - 0:10.42-13rfubu
+VulnerableVersions:
+    - '>=0:10.42-11rfubu, <0:10.42-13rfubu'

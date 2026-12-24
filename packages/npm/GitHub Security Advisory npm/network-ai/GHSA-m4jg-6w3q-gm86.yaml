@@ -1,0 +1,4 @@
+PatchedVersions:
+    - 5.13.4
+VulnerableVersions:
+    - '>=5.12.2, <5.13.4'

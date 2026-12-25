@@ -1,0 +1,65 @@
+Entries:
+    - Affected:
+        - cpe:/a:redhat:rhel_e4s:9.4
+        - cpe:/a:redhat:rhel_e4s:9.4::appstream
+        - cpe:/a:redhat:rhel_e4s:9.4::highavailability
+        - cpe:/a:redhat:rhel_e4s:9.4::nfv
+        - cpe:/a:redhat:rhel_e4s:9.4::realtime
+        - cpe:/a:redhat:rhel_e4s:9.4::resilientstorage
+        - cpe:/a:redhat:rhel_e4s:9.4::sap
+        - cpe:/a:redhat:rhel_e4s:9.4::sap_hana
+        - cpe:/o:redhat:rhel_e4s:9.4
+        - cpe:/o:redhat:rhel_e4s:9.4::baseos
+      Arches:
+        - aarch64
+        - ppc64le
+        - s390x
+        - x86_64
+      Cves:
+        - ID: CVE-2026-101770
+          Severity: HIGH
+        - ID: CVE-2026-101797
+          Severity: HIGH
+        - ID: CVE-2026-102523
+          Severity: HIGH
+        - ID: CVE-2026-107814
+          Severity: HIGH
+        - ID: CVE-2026-107815
+          Severity: HIGH
+        - ID: CVE-2026-107816
+          Severity: MEDIUM
+        - ID: CVE-2026-107817
+          Severity: MEDIUM
+        - ID: CVE-2026-107818
+          Severity: HIGH
+        - ID: CVE-2026-107821
+          Severity: MEDIUM
+        - ID: CVE-2026-107822
+          Severity: MEDIUM
+        - ID: CVE-2026-107823
+          Severity: HIGH
+        - ID: CVE-2026-47023
+          Severity: MEDIUM
+        - ID: CVE-2026-60184
+          Severity: MEDIUM
+        - ID: CVE-2026-60331
+          Severity: MEDIUM
+        - ID: CVE-2026-60585
+          Severity: MEDIUM
+        - ID: CVE-2026-60747
+          Severity: MEDIUM
+        - ID: CVE-2026-61081
+          Severity: LOW
+        - ID: CVE-2026-85745
+          Severity: MEDIUM
+        - ID: CVE-2026-85746
+          Severity: HIGH
+        - ID: CVE-2026-85985
+          Severity: MEDIUM
+        - ID: CVE-2026-86047
+          Severity: HIGH
+        - ID: CVE-2026-92262
+          Severity: HIGH
+        - ID: CVE-2026-97380
+          Severity: HIGH
+      FixedVersion: 0:26.4.16-1.module+el9.4.0+21205+b026b850

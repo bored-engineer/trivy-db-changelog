@@ -1,0 +1,4 @@
+PatchedVersions:
+    - 1:5.8.5-1.fc46
+VulnerableVersions:
+    - '>=1:5.8.4-3.fc46, <1:5.8.5-1.fc46'

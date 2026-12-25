@@ -1,0 +1,18 @@
+Entries:
+    - Affected:
+        - cpe:/a:redhat:openshift:4.21
+        - cpe:/a:redhat:openshift:4.21::el9
+      Arches:
+        - x86_64
+      Cves:
+        - ID: CVE-2026-78659
+          Severity: MEDIUM
+        - ID: CVE-2026-78667
+          Severity: HIGH
+        - ID: CVE-2026-78669
+          Severity: HIGH
+        - ID: CVE-2026-94440
+          Severity: MEDIUM
+        - ID: CVE-2026-97031
+          Severity: HIGH
+      FixedVersion: 0:4.21.44-202612010846.p0.gb4e15d0.assembly.4.21.44.el9

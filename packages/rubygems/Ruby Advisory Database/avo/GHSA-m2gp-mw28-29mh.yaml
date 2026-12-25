@@ -1,0 +1,5 @@
+PatchedVersions:
+    - '>= 3.34.4, < 4.0.0.beta.1'
+    - '>= 4.0.0.beta.17'
+UnaffectedVersions:
+    - < 3.14.1

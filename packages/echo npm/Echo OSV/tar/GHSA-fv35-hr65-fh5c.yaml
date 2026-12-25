@@ -1,0 +1,6 @@
+PatchedVersions:
+    - 7.5.24+echo.5
+VendorIDs:
+    - ECHO-46e0-5509-ec34
+VulnerableVersions:
+    - <7.5.24+echo.5

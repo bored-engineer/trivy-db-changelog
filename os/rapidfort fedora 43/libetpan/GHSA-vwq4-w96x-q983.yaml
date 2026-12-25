@@ -1,0 +1,4 @@
+PatchedVersions:
+    - 1.9.4-19.fc43
+VulnerableVersions:
+    - '>=1.9.4-18.fc43, <1.9.4-19.fc43'

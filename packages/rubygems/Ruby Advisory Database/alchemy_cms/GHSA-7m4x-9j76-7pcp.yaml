@@ -1,0 +1,4 @@
+PatchedVersions:
+    - '>= 8.4.8'
+UnaffectedVersions:
+    - < 8.4.0

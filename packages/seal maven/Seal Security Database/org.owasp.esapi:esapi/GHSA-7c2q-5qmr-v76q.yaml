@@ -1,0 +1,6 @@
+PatchedVersions:
+    - 2.2.0.0+sp1p1
+    - 2.3.0.0+sp1p1
+VulnerableVersions:
+    - '>=2.2.0.0+sp0, <2.2.0.0+sp1p1'
+    - '>=2.3.0.0+sp0, <2.3.0.0+sp1p1'

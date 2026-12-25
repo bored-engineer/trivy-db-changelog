@@ -1,0 +1,82 @@
+Entries:
+    - Affected:
+        - cpe:/a:redhat:rhel_e4s:9.8
+        - cpe:/a:redhat:rhel_e4s:9.8::appstream
+        - cpe:/a:redhat:rhel_e4s:9.8::highavailability
+        - cpe:/a:redhat:rhel_e4s:9.8::nfv
+        - cpe:/a:redhat:rhel_e4s:9.8::realtime
+        - cpe:/a:redhat:rhel_e4s:9.8::resilientstorage
+        - cpe:/a:redhat:rhel_e4s:9.8::sap
+        - cpe:/a:redhat:rhel_e4s:9.8::sap_hana
+        - cpe:/a:redhat:rhel_eus:9.8
+        - cpe:/a:redhat:rhel_eus:9.8::appstream
+        - cpe:/a:redhat:rhel_eus:9.8::crb
+        - cpe:/a:redhat:rhel_eus:9.8::highavailability
+        - cpe:/a:redhat:rhel_eus:9.8::nfv
+        - cpe:/a:redhat:rhel_eus:9.8::realtime
+        - cpe:/a:redhat:rhel_eus:9.8::resilientstorage
+        - cpe:/a:redhat:rhel_eus:9.8::sap
+        - cpe:/a:redhat:rhel_eus:9.8::sap_hana
+        - cpe:/a:redhat:rhel_eus:9.8::supplementary
+        - cpe:/o:redhat:rhel_e4s:9.8
+        - cpe:/o:redhat:rhel_e4s:9.8::baseos
+        - cpe:/o:redhat:rhel_eus:9.8
+        - cpe:/o:redhat:rhel_eus:9.8::baseos
+      Arches:
+        - aarch64
+      Cves:
+        - ID: CVE-2024-57793
+          Severity: MEDIUM
+        - ID: CVE-2026-143113
+          Severity: HIGH
+        - ID: CVE-2026-143204
+          Severity: HIGH
+        - ID: CVE-2026-143532
+          Severity: HIGH
+        - ID: CVE-2026-143587
+          Severity: HIGH
+        - ID: CVE-2026-64027
+          Severity: MEDIUM
+        - ID: CVE-2026-64109
+          Severity: MEDIUM
+        - ID: CVE-2026-72065
+          Severity: MEDIUM
+        - ID: CVE-2026-72469
+          Severity: MEDIUM
+        - ID: CVE-2026-74616
+          Severity: HIGH
+        - ID: CVE-2026-80789
+          Severity: MEDIUM
+        - ID: CVE-2026-80841
+          Severity: HIGH
+        - ID: CVE-2026-89532
+          Severity: MEDIUM
+        - ID: CVE-2026-89636
+          Severity: MEDIUM
+        - ID: CVE-2026-89703
+          Severity: MEDIUM
+        - ID: CVE-2026-89705
+          Severity: MEDIUM
+        - ID: CVE-2026-89746
+          Severity: MEDIUM
+        - ID: CVE-2026-90013
+          Severity: MEDIUM
+        - ID: CVE-2026-90037
+          Severity: MEDIUM
+        - ID: CVE-2026-90049
+          Severity: HIGH
+        - ID: CVE-2026-90104
+          Severity: MEDIUM
+        - ID: CVE-2026-90240
+          Severity: MEDIUM
+        - ID: CVE-2026-90435
+          Severity: MEDIUM
+        - ID: CVE-2026-98015
+          Severity: MEDIUM
+        - ID: CVE-2026-98173
+          Severity: MEDIUM
+        - ID: CVE-2026-98261
+          Severity: MEDIUM
+        - ID: CVE-2026-99304
+          Severity: HIGH
+      FixedVersion: 0:5.14.0-687.77.1.el9_8

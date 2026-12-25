@@ -1,0 +1,4 @@
+PatchedVersions:
+    - 0:1.7.4-1rfubu
+VulnerableVersions:
+    - '>=0:1.7.1-0rfubu2, <0:1.7.4-1rfubu'

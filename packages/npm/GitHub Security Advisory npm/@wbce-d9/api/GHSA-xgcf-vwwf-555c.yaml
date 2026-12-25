@@ -1,0 +1,4 @@
+PatchedVersions:
+    - 12.9.1
+VulnerableVersions:
+    - <12.9.1

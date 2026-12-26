@@ -1,0 +1,4 @@
+PatchedVersions:
+    - 1.78.1_p0-r2
+VulnerableVersions:
+    - '>=1.76.0-r2, <1.78.1_p0-r2'

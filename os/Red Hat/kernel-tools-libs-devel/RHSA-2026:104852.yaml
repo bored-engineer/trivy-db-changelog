@@ -1,0 +1,68 @@
+Entries:
+    - Affected:
+        - cpe:/a:redhat:enterprise_linux:8
+        - cpe:/a:redhat:enterprise_linux:8::appstream
+        - cpe:/a:redhat:enterprise_linux:8::crb
+        - cpe:/a:redhat:enterprise_linux:8::highavailability
+        - cpe:/a:redhat:enterprise_linux:8::nfv
+        - cpe:/a:redhat:enterprise_linux:8::realtime
+        - cpe:/a:redhat:enterprise_linux:8::resilientstorage
+        - cpe:/a:redhat:enterprise_linux:8::sap
+        - cpe:/a:redhat:enterprise_linux:8::sap_hana
+        - cpe:/a:redhat:enterprise_linux:8::supplementary
+        - cpe:/o:redhat:enterprise_linux:8
+        - cpe:/o:redhat:enterprise_linux:8::baseos
+      Arches:
+        - aarch64
+        - ppc64le
+        - x86_64
+      Cves:
+        - ID: CVE-2025-68192
+          Severity: HIGH
+        - ID: CVE-2026-63830
+          Severity: HIGH
+        - ID: CVE-2026-64551
+          Severity: MEDIUM
+        - ID: CVE-2026-68125
+          Severity: MEDIUM
+        - ID: CVE-2026-68161
+          Severity: MEDIUM
+        - ID: CVE-2026-72049
+          Severity: MEDIUM
+        - ID: CVE-2026-72051
+          Severity: MEDIUM
+        - ID: CVE-2026-72053
+          Severity: MEDIUM
+        - ID: CVE-2026-72061
+          Severity: HIGH
+        - ID: CVE-2026-72383
+          Severity: MEDIUM
+        - ID: CVE-2026-72405
+          Severity: MEDIUM
+        - ID: CVE-2026-74597
+          Severity: HIGH
+        - ID: CVE-2026-89476
+          Severity: MEDIUM
+        - ID: CVE-2026-89477
+          Severity: MEDIUM
+        - ID: CVE-2026-89478
+          Severity: MEDIUM
+        - ID: CVE-2026-89563
+          Severity: HIGH
+        - ID: CVE-2026-89843
+          Severity: MEDIUM
+        - ID: CVE-2026-89861
+          Severity: MEDIUM
+        - ID: CVE-2026-90398
+          Severity: MEDIUM
+        - ID: CVE-2026-98108
+          Severity: MEDIUM
+        - ID: CVE-2026-98171
+          Severity: HIGH
+        - ID: CVE-2026-98614
+          Severity: HIGH
+        - ID: CVE-2026-99659
+          Severity: HIGH
+        - ID: CVE-2026-99662
+          Severity: HIGH
+      FixedVersion: 0:4.18.0-553.191.1.el8_10

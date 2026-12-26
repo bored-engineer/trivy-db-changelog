@@ -1,0 +1,4 @@
+PatchedVersions:
+    - 29.1.0
+VulnerableVersions:
+    - <29.1.0

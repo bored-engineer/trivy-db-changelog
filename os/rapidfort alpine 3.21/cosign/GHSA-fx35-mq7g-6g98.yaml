@@ -1,0 +1,6 @@
+PatchedVersions:
+    - 3.0.5-r0
+    - 3.1.4-r0
+VulnerableVersions:
+    - '>=2.4.1-r5, <3.0.5-r0'
+    - '>=3.0.6-r3, <3.1.4-r0'

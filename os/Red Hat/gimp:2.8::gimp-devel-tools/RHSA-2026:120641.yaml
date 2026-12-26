@@ -1,0 +1,82 @@
+Entries:
+    - Affected:
+        - cpe:/a:redhat:rhel_e4s:8.8
+        - cpe:/a:redhat:rhel_e4s:8.8::appstream
+        - cpe:/a:redhat:rhel_e4s:8.8::highavailability
+        - cpe:/a:redhat:rhel_e4s:8.8::sap
+        - cpe:/a:redhat:rhel_e4s:8.8::sap_hana
+        - cpe:/o:redhat:rhel_e4s:8.8
+        - cpe:/o:redhat:rhel_e4s:8.8::baseos
+      Arches:
+        - ppc64le
+        - x86_64
+      Cves:
+        - ID: CVE-2026-112257
+          Severity: HIGH
+        - ID: CVE-2026-18301
+          Severity: HIGH
+        - ID: CVE-2026-18303
+          Severity: HIGH
+        - ID: CVE-2026-18304
+          Severity: HIGH
+        - ID: CVE-2026-18305
+          Severity: HIGH
+        - ID: CVE-2026-18306
+          Severity: HIGH
+        - ID: CVE-2026-18307
+          Severity: HIGH
+        - ID: CVE-2026-58380
+          Severity: MEDIUM
+        - ID: CVE-2026-59090
+          Severity: HIGH
+        - ID: CVE-2026-66758
+          Severity: HIGH
+        - ID: CVE-2026-90947
+          Severity: HIGH
+        - ID: CVE-2026-90948
+          Severity: HIGH
+        - ID: CVE-2026-92248
+          Severity: HIGH
+        - ID: CVE-2026-97185
+          Severity: HIGH
+      FixedVersion: 2:2.8.22-26.module+el8.8.0+25571+4c5f58ac.8
+    - Affected:
+        - cpe:/a:redhat:rhel_tus:8.8
+        - cpe:/a:redhat:rhel_tus:8.8::appstream
+        - cpe:/a:redhat:rhel_tus:8.8::highavailability
+        - cpe:/a:redhat:rhel_tus:8.8::nfv
+        - cpe:/a:redhat:rhel_tus:8.8::realtime
+        - cpe:/o:redhat:rhel_tus:8.8
+        - cpe:/o:redhat:rhel_tus:8.8::baseos
+      Arches:
+        - x86_64
+      Cves:
+        - ID: CVE-2026-112257
+          Severity: HIGH
+        - ID: CVE-2026-18301
+          Severity: HIGH
+        - ID: CVE-2026-18303
+          Severity: HIGH
+        - ID: CVE-2026-18304
+          Severity: HIGH
+        - ID: CVE-2026-18305
+          Severity: HIGH
+        - ID: CVE-2026-18306
+          Severity: HIGH
+        - ID: CVE-2026-18307
+          Severity: HIGH
+        - ID: CVE-2026-58380
+          Severity: MEDIUM
+        - ID: CVE-2026-59090
+          Severity: HIGH
+        - ID: CVE-2026-66758
+          Severity: HIGH
+        - ID: CVE-2026-90947
+          Severity: HIGH
+        - ID: CVE-2026-90948
+          Severity: HIGH
+        - ID: CVE-2026-92248
+          Severity: HIGH
+        - ID: CVE-2026-97185
+          Severity: HIGH
+      FixedVersion: 2:2.8.22-26.module+el8.8.0+25571+4c5f58ac.8

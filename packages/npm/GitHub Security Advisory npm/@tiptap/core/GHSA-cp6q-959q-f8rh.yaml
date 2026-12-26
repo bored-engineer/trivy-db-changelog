@@ -1,0 +1,6 @@
+PatchedVersions:
+    - 3.30.4
+    - 2.27.3
+VulnerableVersions:
+    - '>=3.0.0-next.0, <3.30.4'
+    - '>=2.0.0-alpha.0, <2.27.3'

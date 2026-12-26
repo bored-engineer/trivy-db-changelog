@@ -1,0 +1,16 @@
+Entries:
+    - Affected:
+        - cpe:/a:redhat:rhel_aus:8.6
+        - cpe:/a:redhat:rhel_aus:8.6::appstream
+        - cpe:/o:redhat:rhel_aus:8.6
+        - cpe:/o:redhat:rhel_aus:8.6::baseos
+      Cves:
+        - ID: CVE-2026-47766
+          Severity: HIGH
+        - ID: CVE-2026-78659
+          Severity: MEDIUM
+        - ID: CVE-2026-78660
+          Severity: MEDIUM
+        - ID: CVE-2026-78667
+          Severity: HIGH
+      FixedVersion: 2:2.229.0-1.module+el8.6.0+25078+dcfcdecb

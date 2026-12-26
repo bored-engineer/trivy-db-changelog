@@ -1,0 +1,4 @@
+PatchedVersions:
+    - '>= 12.1.1'
+UnaffectedVersions:
+    - < 12.0.0

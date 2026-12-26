@@ -1,0 +1,4 @@
+PatchedVersions:
+    - 0.1.132
+VulnerableVersions:
+    - '>=0.1.104, <0.1.132'

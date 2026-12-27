@@ -1,0 +1,4 @@
+PatchedVersions:
+    - 0:2026.09.03-1~deb12u1
+VulnerableVersions:
+    - '>=0:2024.10.07-1, <0:2026.09.03-1~deb12u1'

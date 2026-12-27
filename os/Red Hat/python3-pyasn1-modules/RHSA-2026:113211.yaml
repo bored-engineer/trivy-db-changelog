@@ -1,0 +1,16 @@
+Entries:
+    - Affected:
+        - cpe:/a:redhat:openstack:16.2
+        - cpe:/a:redhat:openstack:16.2::el8
+      Cves:
+        - ID: CVE-2026-119194
+          Severity: HIGH
+        - ID: CVE-2026-119195
+          Severity: HIGH
+        - ID: CVE-2026-119196
+          Severity: HIGH
+        - ID: CVE-2026-119197
+          Severity: HIGH
+        - ID: CVE-2026-59886
+          Severity: HIGH
+      FixedVersion: 0:0.4.6-4.3.el8ost

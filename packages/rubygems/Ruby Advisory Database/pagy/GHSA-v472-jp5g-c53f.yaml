@@ -1,0 +1,4 @@
+PatchedVersions:
+    - '>= 43.8.3'
+UnaffectedVersions:
+    - < 43.0.0.a

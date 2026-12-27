@@ -1,0 +1,4 @@
+PatchedVersions:
+    - 0:3.4.1+dfsg-2+deb12u2
+VulnerableVersions:
+    - '>=0:3.4.1+dfsg-2+deb12u1, <0:3.4.1+dfsg-2+deb12u2'

@@ -1,0 +1,24 @@
+Entries:
+    - Affected:
+        - cpe:/a:redhat:ceph_storage:7.0
+        - cpe:/a:redhat:ceph_storage:7.0::el9
+        - cpe:/a:redhat:ceph_storage:7.1
+        - cpe:/a:redhat:ceph_storage:7.1::el9
+      Cves:
+        - ID: CVE-2019-10790
+          Severity: HIGH
+        - ID: CVE-2023-28155
+          Severity: MEDIUM
+        - ID: CVE-2024-11831
+          Severity: MEDIUM
+        - ID: CVE-2024-37890
+          Severity: MEDIUM
+        - ID: CVE-2024-5206
+          Severity: MEDIUM
+        - ID: CVE-2025-30156
+          Severity: HIGH
+        - ID: CVE-2025-59436
+          Severity: LOW
+        - ID: CVE-2025-59437
+          Severity: MEDIUM
+      FixedVersion: 2:18.2.1-413.el9cp

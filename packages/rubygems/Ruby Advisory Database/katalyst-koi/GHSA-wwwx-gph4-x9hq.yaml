@@ -1,0 +1,4 @@
+PatchedVersions:
+    - '>= 5.13.3'
+UnaffectedVersions:
+    - < 4.14.0

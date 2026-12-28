@@ -1,0 +1,4 @@
+PatchedVersions:
+    - 42.7.1+sp1p1
+VulnerableVersions:
+    - '>=42.7.1+sp0, <42.7.1+sp1p1'

@@ -1,0 +1,4 @@
+PatchedVersions:
+    - 2026c-1.el6+sp1
+VulnerableVersions:
+    - '>=2026c-1.el6+sp0, <2026c-1.el6+sp1'

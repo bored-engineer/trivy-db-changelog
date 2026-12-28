@@ -1,0 +1,66 @@
+Entries:
+    - Affected:
+        - cpe:/a:redhat:rhel_aus:8.6
+        - cpe:/a:redhat:rhel_aus:8.6::appstream
+        - cpe:/o:redhat:rhel_aus:8.6
+        - cpe:/o:redhat:rhel_aus:8.6::baseos
+      Arches:
+        - x86_64
+      Cves:
+        - ID: CVE-2026-116304
+          Severity: HIGH
+        - ID: CVE-2026-116306
+          Severity: HIGH
+        - ID: CVE-2026-116307
+          Severity: HIGH
+        - ID: CVE-2026-116309
+          Severity: HIGH
+        - ID: CVE-2026-116314
+          Severity: HIGH
+        - ID: CVE-2026-116315
+          Severity: HIGH
+        - ID: CVE-2026-116316
+          Severity: HIGH
+        - ID: CVE-2026-116317
+          Severity: HIGH
+        - ID: CVE-2026-116319
+          Severity: HIGH
+        - ID: CVE-2026-116320
+          Severity: HIGH
+        - ID: CVE-2026-116323
+          Severity: HIGH
+        - ID: CVE-2026-116326
+          Severity: HIGH
+        - ID: CVE-2026-116330
+          Severity: HIGH
+        - ID: CVE-2026-116331
+          Severity: HIGH
+        - ID: CVE-2026-116332
+          Severity: HIGH
+        - ID: CVE-2026-116335
+          Severity: HIGH
+        - ID: CVE-2026-116336
+          Severity: HIGH
+        - ID: CVE-2026-120139
+          Severity: HIGH
+        - ID: CVE-2026-120141
+          Severity: HIGH
+        - ID: CVE-2026-120143
+          Severity: HIGH
+        - ID: CVE-2026-120145
+          Severity: HIGH
+        - ID: CVE-2026-120147
+          Severity: HIGH
+        - ID: CVE-2026-120150
+          Severity: HIGH
+        - ID: CVE-2026-120151
+          Severity: HIGH
+        - ID: CVE-2026-120153
+          Severity: HIGH
+        - ID: CVE-2026-18447
+          Severity: HIGH
+        - ID: CVE-2026-6460
+          Severity: HIGH
+        - ID: CVE-2026-6467
+          Severity: HIGH
+      FixedVersion: 0:1.4.0-5.module+el8.5.0+11354+78b3c9c5

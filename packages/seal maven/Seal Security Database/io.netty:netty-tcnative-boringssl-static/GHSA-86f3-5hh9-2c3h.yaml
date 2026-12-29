@@ -1,0 +1,4 @@
+PatchedVersions:
+    - 2.0.39.Final+sp1
+VulnerableVersions:
+    - '>=2.0.39.Final+sp0, <2.0.39.Final+sp1'

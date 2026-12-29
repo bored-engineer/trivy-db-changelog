@@ -1,0 +1,10 @@
+PatchedVersions:
+    - 5.7.0
+    - 6.34.0
+    - 7.0.3+echo.1
+VendorIDs:
+    - ECHO-b428-d10b-bf6b
+VulnerableVersions:
+    - <5.7.0
+    - '>=6.5.0, <6.34.0'
+    - '>=7.0.0-preview, <7.0.3+echo.1'

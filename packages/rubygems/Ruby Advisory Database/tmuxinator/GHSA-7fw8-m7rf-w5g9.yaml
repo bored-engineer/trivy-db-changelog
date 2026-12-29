@@ -1,0 +1,4 @@
+PatchedVersions:
+    - '>= 3.4.3'
+UnaffectedVersions:
+    - < 0.10.0

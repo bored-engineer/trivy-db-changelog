@@ -1,0 +1,4 @@
+PatchedVersions:
+    - 6.13.0-6.fc43
+VulnerableVersions:
+    - '>=6.13.0-5.fc43, <6.13.0-6.fc43'

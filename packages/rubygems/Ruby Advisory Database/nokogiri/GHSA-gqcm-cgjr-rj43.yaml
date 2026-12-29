@@ -1,0 +1,4 @@
+PatchedVersions:
+    - '>= 1.19.8'
+UnaffectedVersions:
+    - < 1.12.0

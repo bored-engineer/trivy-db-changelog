@@ -1,0 +1,6 @@
+PatchedVersions:
+    - 4.16.0+echo.1
+VendorIDs:
+    - ECHO-eb79-7869-bd02
+VulnerableVersions:
+    - <4.16.0+echo.1

@@ -1,0 +1,12 @@
+Entries:
+    - Affected:
+        - cpe:/a:redhat:rhel_aus:8.6
+        - cpe:/a:redhat:rhel_aus:8.6::appstream
+        - cpe:/o:redhat:rhel_aus:8.6
+        - cpe:/o:redhat:rhel_aus:8.6::baseos
+      Cves:
+        - ID: CVE-2025-9230
+          Severity: MEDIUM
+        - ID: CVE-2026-97631
+          Severity: CRITICAL
+      FixedVersion: 0:20220126gitbb1bba3d77-2.el8_6.10

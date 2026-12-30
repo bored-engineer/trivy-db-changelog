@@ -1,0 +1,6 @@
+PatchedVersions:
+    - 4.4.13+echo.1
+VendorIDs:
+    - ECHO-0e58-7714-2123
+VulnerableVersions:
+    - <4.4.13+echo.1

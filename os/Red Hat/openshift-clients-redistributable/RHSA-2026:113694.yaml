@@ -1,0 +1,39 @@
+Entries:
+    - Affected:
+        - cpe:/a:redhat:openshift:4.21
+        - cpe:/a:redhat:openshift:4.21::el8
+      Arches:
+        - x86_64
+      Cves:
+        - ID: CVE-2026-114613
+          Severity: HIGH
+        - ID: CVE-2026-19444
+          Severity: MEDIUM
+        - ID: CVE-2026-33814
+          Severity: HIGH
+        - ID: CVE-2026-78667
+          Severity: HIGH
+        - ID: CVE-2026-94440
+          Severity: MEDIUM
+        - ID: CVE-2026-97031
+          Severity: HIGH
+      FixedVersion: 0:4.21.0-202612101525.p2.g07adbdf.assembly.stream.el8
+    - Affected:
+        - cpe:/a:redhat:openshift:4.21
+        - cpe:/a:redhat:openshift:4.21::el9
+      Arches:
+        - x86_64
+      Cves:
+        - ID: CVE-2026-114613
+          Severity: HIGH
+        - ID: CVE-2026-19444
+          Severity: MEDIUM
+        - ID: CVE-2026-33814
+          Severity: HIGH
+        - ID: CVE-2026-78667
+          Severity: HIGH
+        - ID: CVE-2026-94440
+          Severity: MEDIUM
+        - ID: CVE-2026-97031
+          Severity: HIGH
+      FixedVersion: 0:4.21.0-202612101525.p2.g07adbdf.assembly.stream.el9

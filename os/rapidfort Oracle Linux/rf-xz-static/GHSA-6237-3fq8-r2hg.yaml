@@ -1,0 +1,4 @@
+PatchedVersions:
+    - 1:5.8.5-10.rf
+VulnerableVersions:
+    - <1:5.8.5-10.rf

@@ -1,0 +1,33 @@
+Entries:
+    - Affected:
+        - cpe:/a:redhat:openshift:4.15
+        - cpe:/a:redhat:openshift:4.15::el8
+      Arches:
+        - aarch64
+        - ppc64le
+        - s390x
+        - x86_64
+      Cves:
+        - ID: CVE-2026-33814
+          Severity: HIGH
+        - ID: CVE-2026-35469
+          Severity: HIGH
+        - ID: CVE-2026-39821
+          Severity: HIGH
+      FixedVersion: 0:4.15.0-202611251914.p2.gca36bdb.assembly.stream.el8
+    - Affected:
+        - cpe:/a:redhat:openshift:4.15
+        - cpe:/a:redhat:openshift:4.15::el9
+      Arches:
+        - aarch64
+        - ppc64le
+        - s390x
+        - x86_64
+      Cves:
+        - ID: CVE-2026-33814
+          Severity: HIGH
+        - ID: CVE-2026-35469
+          Severity: HIGH
+        - ID: CVE-2026-39821
+          Severity: HIGH
+      FixedVersion: 0:4.15.0-202611251914.p2.gca36bdb.assembly.stream.el9

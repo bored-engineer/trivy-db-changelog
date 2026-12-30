@@ -1,0 +1,53 @@
+Entries:
+    - Affected:
+        - cpe:/a:redhat:rhel_e4s:9.8
+        - cpe:/a:redhat:rhel_e4s:9.8::appstream
+        - cpe:/a:redhat:rhel_e4s:9.8::highavailability
+        - cpe:/a:redhat:rhel_e4s:9.8::nfv
+        - cpe:/a:redhat:rhel_e4s:9.8::realtime
+        - cpe:/a:redhat:rhel_e4s:9.8::resilientstorage
+        - cpe:/a:redhat:rhel_e4s:9.8::sap
+        - cpe:/a:redhat:rhel_e4s:9.8::sap_hana
+        - cpe:/a:redhat:rhel_eus:9.8
+        - cpe:/a:redhat:rhel_eus:9.8::appstream
+        - cpe:/a:redhat:rhel_eus:9.8::crb
+        - cpe:/a:redhat:rhel_eus:9.8::highavailability
+        - cpe:/a:redhat:rhel_eus:9.8::nfv
+        - cpe:/a:redhat:rhel_eus:9.8::realtime
+        - cpe:/a:redhat:rhel_eus:9.8::resilientstorage
+        - cpe:/a:redhat:rhel_eus:9.8::sap
+        - cpe:/a:redhat:rhel_eus:9.8::sap_hana
+        - cpe:/a:redhat:rhel_eus:9.8::supplementary
+        - cpe:/o:redhat:rhel_e4s:9.8
+        - cpe:/o:redhat:rhel_e4s:9.8::baseos
+        - cpe:/o:redhat:rhel_eus:9.8
+        - cpe:/o:redhat:rhel_eus:9.8::baseos
+      Arches:
+        - aarch64
+        - ppc64le
+        - s390x
+        - x86_64
+      Cves:
+        - ID: CVE-2026-103111
+          Severity: HIGH
+        - ID: CVE-2026-107814
+          Severity: HIGH
+        - ID: CVE-2026-107818
+          Severity: HIGH
+        - ID: CVE-2026-107821
+          Severity: MEDIUM
+        - ID: CVE-2026-107823
+          Severity: HIGH
+        - ID: CVE-2026-85746
+          Severity: HIGH
+        - ID: CVE-2026-86047
+          Severity: HIGH
+        - ID: CVE-2026-86145
+          Severity: HIGH
+        - ID: CVE-2026-89161
+          Severity: HIGH
+        - ID: CVE-2026-92262
+          Severity: HIGH
+        - ID: CVE-2026-97380
+          Severity: HIGH
+      FixedVersion: 3:11.8.9-2.module+el9.8.0+25320+6ca107eb

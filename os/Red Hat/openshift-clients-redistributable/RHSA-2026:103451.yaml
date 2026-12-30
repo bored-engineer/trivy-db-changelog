@@ -1,0 +1,23 @@
+Entries:
+    - Affected:
+        - cpe:/a:redhat:openshift:4.22
+        - cpe:/a:redhat:openshift:4.22::el8
+      Arches:
+        - x86_64
+      Cves:
+        - ID: CVE-2026-19444
+          Severity: MEDIUM
+        - ID: CVE-2026-78659
+          Severity: MEDIUM
+      FixedVersion: 0:4.22.0-202611192045.p2.g682969f.assembly.stream.el8
+    - Affected:
+        - cpe:/a:redhat:openshift:4.22
+        - cpe:/a:redhat:openshift:4.22::el9
+      Arches:
+        - x86_64
+      Cves:
+        - ID: CVE-2026-19444
+          Severity: MEDIUM
+        - ID: CVE-2026-78659
+          Severity: MEDIUM
+      FixedVersion: 0:4.22.0-202611192045.p2.g682969f.assembly.stream.el9

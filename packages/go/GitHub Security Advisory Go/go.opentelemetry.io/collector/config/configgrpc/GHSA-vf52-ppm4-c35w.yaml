@@ -1,0 +1,4 @@
+PatchedVersions:
+    - 1.71.0
+VulnerableVersions:
+    - <1.71.0

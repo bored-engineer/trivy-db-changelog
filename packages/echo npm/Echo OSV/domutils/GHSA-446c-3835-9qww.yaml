@@ -1,0 +1,6 @@
+PatchedVersions:
+    - 3.2.2+echo.1
+VendorIDs:
+    - ECHO-892d-d687-75cd
+VulnerableVersions:
+    - '>=1.1.0, <3.2.2+echo.1'

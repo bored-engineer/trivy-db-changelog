@@ -1,0 +1,4 @@
+PatchedVersions:
+    - 0:4.16-3+deb13u1
+VulnerableVersions:
+    - '>=0:4.15-1, <0:4.16-3+deb13u1'

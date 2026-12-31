@@ -1,6 +1,8 @@
 PatchedVersions:
     - 5.3.3+echo.1
+    - 5.3.4+echo.1
 VendorIDs:
     - ECHO-20b8-466f-6b98
 VulnerableVersions:
     - <5.3.3+echo.1
+    - '>=5.3.4, <5.3.4+echo.1'

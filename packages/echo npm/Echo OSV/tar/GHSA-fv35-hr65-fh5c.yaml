@@ -1,6 +1,0 @@
-PatchedVersions:
-    - 6.2.1+echo.3
-VendorIDs:
-    - ECHO-46e0-5509-ec34
-VulnerableVersions:
-    - <6.2.1+echo.3

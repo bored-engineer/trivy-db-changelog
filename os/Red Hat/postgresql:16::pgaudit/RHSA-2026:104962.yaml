@@ -1,0 +1,97 @@
+Entries:
+    - Affected:
+        - cpe:/a:redhat:enterprise_linux:9
+        - cpe:/a:redhat:enterprise_linux:9::appstream
+        - cpe:/a:redhat:enterprise_linux:9::baseos
+        - cpe:/a:redhat:enterprise_linux:9::crb
+        - cpe:/a:redhat:enterprise_linux:9::extensions
+        - cpe:/a:redhat:enterprise_linux:9::highavailability
+        - cpe:/a:redhat:enterprise_linux:9::nfv
+        - cpe:/a:redhat:enterprise_linux:9::realtime
+        - cpe:/a:redhat:enterprise_linux:9::resilientstorage
+        - cpe:/a:redhat:enterprise_linux:9::sap
+        - cpe:/a:redhat:enterprise_linux:9::sap_hana
+        - cpe:/a:redhat:enterprise_linux:9::supplementary
+        - cpe:/a:redhat:rhel_eus:9.10
+        - cpe:/a:redhat:rhel_eus:9.10::appstream
+        - cpe:/a:redhat:rhel_eus:9.10::baseos
+        - cpe:/a:redhat:rhel_eus:9.10::crb
+        - cpe:/a:redhat:rhel_eus:9.10::extensions
+        - cpe:/a:redhat:rhel_eus:9.10::highavailability
+        - cpe:/a:redhat:rhel_eus:9.10::nfv
+        - cpe:/a:redhat:rhel_eus:9.10::realtime
+        - cpe:/a:redhat:rhel_eus:9.10::resilientstorage
+        - cpe:/a:redhat:rhel_eus:9.10::sap
+        - cpe:/a:redhat:rhel_eus:9.10::sap_hana
+        - cpe:/a:redhat:rhel_eus:9.10::supplementary
+        - cpe:/o:redhat:enterprise_linux:9
+        - cpe:/o:redhat:enterprise_linux:9::baseos
+      Arches:
+        - aarch64
+        - ppc64le
+        - s390x
+        - x86_64
+      Cves:
+        - ID: CVE-2026-116304
+          Severity: HIGH
+        - ID: CVE-2026-116306
+          Severity: HIGH
+        - ID: CVE-2026-116307
+          Severity: HIGH
+        - ID: CVE-2026-116309
+          Severity: HIGH
+        - ID: CVE-2026-116314
+          Severity: HIGH
+        - ID: CVE-2026-116315
+          Severity: HIGH
+        - ID: CVE-2026-116316
+          Severity: HIGH
+        - ID: CVE-2026-116317
+          Severity: HIGH
+        - ID: CVE-2026-116319
+          Severity: HIGH
+        - ID: CVE-2026-116320
+          Severity: HIGH
+        - ID: CVE-2026-116323
+          Severity: HIGH
+        - ID: CVE-2026-116326
+          Severity: HIGH
+        - ID: CVE-2026-116328
+          Severity: HIGH
+        - ID: CVE-2026-116330
+          Severity: HIGH
+        - ID: CVE-2026-116331
+          Severity: HIGH
+        - ID: CVE-2026-116332
+          Severity: HIGH
+        - ID: CVE-2026-116335
+          Severity: HIGH
+        - ID: CVE-2026-116336
+          Severity: HIGH
+        - ID: CVE-2026-120139
+          Severity: HIGH
+        - ID: CVE-2026-120141
+          Severity: HIGH
+        - ID: CVE-2026-120143
+          Severity: HIGH
+        - ID: CVE-2026-120145
+          Severity: HIGH
+        - ID: CVE-2026-120147
+          Severity: HIGH
+        - ID: CVE-2026-120148
+          Severity: HIGH
+        - ID: CVE-2026-120149
+          Severity: HIGH
+        - ID: CVE-2026-120150
+          Severity: HIGH
+        - ID: CVE-2026-120151
+          Severity: HIGH
+        - ID: CVE-2026-120153
+          Severity: HIGH
+        - ID: CVE-2026-18447
+          Severity: HIGH
+        - ID: CVE-2026-6460
+          Severity: HIGH
+        - ID: CVE-2026-6467
+          Severity: HIGH
+      FixedVersion: 0:16.0-1.module+el9.8.0+24090+8f0ee565

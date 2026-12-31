@@ -1,0 +1,8 @@
+PatchedVersions:
+    - 9.0.1+echo.1
+    - 10.0.0+echo.1
+VendorIDs:
+    - ECHO-145e-e94b-cc4d
+VulnerableVersions:
+    - <9.0.1+echo.1
+    - '>=10.0.0, <10.0.0+echo.1'
